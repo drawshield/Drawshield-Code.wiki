@@ -6,7 +6,7 @@ This page explains how Drawshield uses SVG files as charges, and how the SVG fil
 
 ## Instant Start - For those in a Screaming Hurry
 
-Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths, colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/<new-name>.svg`
+Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths, colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/&lt;new-name>.svg`
 
 ***
 
@@ -14,7 +14,7 @@ Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlw
 
 Create a properly valid SVG file with height and width given in **Pixels** (as integers, i.e. no decimal points). Height and width can be anything as it will be scaled as necessary, I normally use around 500 x 500 pixels, but it does _not_ have to be square.
 
-Within the SVG draw your charge _using only basic <path> elements_. Duplicate elements if needed, do not use the <use> element.
+Within the SVG draw your charge _using only basic &lt;path> elements_. Duplicate elements if needed, do not use the <use> element.
 
 Do not use gradients or any fills other than flat colours (although you may use any opacity value). Do not use dashed strokes.
 
@@ -29,7 +29,7 @@ The area(s) that should take the given tincture for the charge should be given a
 
 If you want to be given credit on the "create" page, use the RDF framework "creator" element (e.g. the "Creator" field in the "Metadata" tab of the "Document Properties" window in Inkscape).
 
-Post your file to the Github repository "svg/charges/submissions/<charge-name>.svg" and I will test it, add any new words required to the lexicon and move the file somewhere more appropriate!
+Post your file to the Github repository "svg/charges/submissions/&lt;charge-name>.svg" and I will test it, add any new words required to the lexicon and move the file somewhere more appropriate!
 
 ***
 
@@ -37,7 +37,7 @@ Complete details, in order of increasing flexibility and complexity follow.
 
 ## Charge SVG File Organisation
 
-Within the DrawShield source code, charges are found in the folder svg/charges/<group>, where <group> is an arbitrary "category" that can be any string. The groups exist for several reasons:
+Within the DrawShield source code, charges are found in the folder svg/charges/&lt;group>, where &lt;group> is an arbitrary "category" that can be any string. The groups exist for several reasons:
 
 1. To help organise and charges when I need to edit them(!)
 1. To allow for the same name in different groups (No current examples, but there if needed)
@@ -67,7 +67,7 @@ This will ensure that the parser will correctly recognise and draw your charge i
 
 ### File Format
 
-The file should be valid SVG (XML). The top level element, <svg> **must** include attributes for "width" and "height", which must be specified as integer pixel values. The "viewbox" attribute should not be used, or if it is present, should just match the given width and height. Your charge should occupy the limits of the width and height (i.e. each edge should touch the charge somewhere).
+The file should be valid SVG (XML). The top level element, &lt;svg> **must** include attributes for "width" and "height", which must be specified as integer pixel values. The "viewbox" attribute should not be used, or if it is present, should just match the given width and height. Your charge should occupy the limits of the width and height (i.e. each edge should touch the charge somewhere).
 
 In **Inkscape** the necessary header can be ensured by going to the "Document Properties" window and using the following settings:
 
@@ -81,7 +81,7 @@ Finally, when submitting the finished file it is preferred to use "File -> Save 
 
 ## Drawing Contents
 
-It is safest if the drawing contains only &gt;path> elements. You can draw using any of the tools provided but ensure that the result is converted to a path afterwards. In **Inkscape** this can be done by selecting objects and using the menu item "Path -> Object to Path". 
+It is safest if the drawing contains only &lt;path> elements. You can draw using any of the tools provided but ensure that the result is converted to a path afterwards. In **Inkscape** this can be done by selecting objects and using the menu item "Path -> Object to Path". 
 
 Paths may be transformed as required, but if you want to use multiple copies of the same path please ensure that you make full copies and not <use> elements. In **Inkscape** this means always using the menu item "Edit -> Duplicate" **NOT** "Edit -> Clone -> Create Clone". (If you find that you have used clones, or find it easier to work with them then you can convert to full duplicates at the end of your drawing, just select all items and use the menu item "Edit -> Clone -> Unlink Clone").
 
@@ -111,5 +111,4 @@ When using the charge in the final shield, DrawShield will replace all of the vi
 You can fill paths with pure black, pure white or any shade of gray if you want to highlight or darken a particular area. For example, creatures may their eyes drawn as a pure white background with a pure black pupil, these will be maintained "as is" in the final drawn image.
 
 If you want to provide simple shading (but **not** gradients) then you can create a path and fill it with any shade of gray with an opacity of less than 1. (I recommend that paths used for shading do not have visible strokes). Ensure that these shading paths are on top of the base colour and they will be left "as is" in the final drawn image, with the selected tincture visible through the shading as a slightly darker colour. For an example of this look at the charge `svg/charges/geometric/billet.svg`.
-
 
