@@ -1,6 +1,8 @@
 # Introduction
 
-This page explains how Drawshield uses SVG files as charges, and how the SVG files must be formatted and constructed. Although the files are standard SVG, and can be viewed and created in programs such as Inkscape, Drawshield requires some specific ways of representing images, and supports only a subset of SVG features. Please ensure that you follow these requirements _very carefully_ or things may not display how you expect!
+This page explains how Drawshield uses SVG files as charges, and how the SVG files must be formatted and constructed. Although the files are standard SVG, and can be viewed and created in programs such as Inkscape. Drawshield requires some specific ways of representing images, and supports only a subset of SVG features. Please ensure that you follow these requirements _very carefully_ or things may not display how you expect!
+
+This is quite a complex area but I have tried to present the information so that simple charges can be drawn after just reading the first few sections and the more advanced topics further down the page can be left until you need them.
 
 ***
 
@@ -39,7 +41,7 @@ Complete details, in order of increasing flexibility and complexity follow.
 
 Within the DrawShield source code, charges are found in the folder svg/charges/&lt;group>, where &lt;group> is an arbitrary "category" that can be any string. The groups exist for several reasons:
 
-1. To help organise and charges when I need to edit them(!)
+1. To help organise and find charges when I need to edit them(!)
 1. To allow for the same name in different groups (No current examples, but there if needed)
 1. To allow certain advanced features to applied to an entire group (for example, proper colours, flexibility and so on)
 
@@ -79,7 +81,7 @@ And then with nothing selected in the drawing window open the dropdown "Resize p
 
 Finally, when submitting the finished file it is preferred to use "File -> Save As" and chose the format "Plain (SVG)" from the dropdown at bottom right. (This is not vital, but makes your file much smaller).
 
-## Drawing Contents
+### Drawing Contents
 
 It is safest if the drawing contains only &lt;path> elements. You can draw using any of the tools provided but ensure that the result is converted to a path afterwards. In **Inkscape** this can be done by selecting objects and using the menu item "Path -> Object to Path". 
 
@@ -89,7 +91,7 @@ You may use group elements <g> as much as you like, nested and transformed to an
 
 Most other things will **NOT** work as you expect, in particular gradient fills will be ignored, as will embedded bitmaps, masks and clipping paths. For maximum chance of success, remember KISS, "Keep It Simple Stupid"!
 
-## Colours, Fills and Strokes
+### Colours, Fills and Strokes
 
 Those parts of the drawing that should take the given tincture (e.g. be coloured blue in "an annulet azure") should be given a fill attribute with a pure colour; any of the following:
 
@@ -102,12 +104,52 @@ In **Inkscape** these can all be found in the default colour bar at the bottom o
 
 When using the charge in the final shield, DrawShield will replace all of the fill attributes above with the appropriate tincture colour.
 
-You should use strokes to outline your charge - not every path needs to have a visible stroke but I believe that charges stand out more clearly from the field of the shield if they are given a visible stroke, so please set your path stroke widths to an appropriate size and make them either black or grey.
+You should use strokes to outline your charge - not every path needs to have a visible stroke but I believe that charges stand out more clearly from the field of the shield if they are given a visible stroke, so please set your path stroke widths to an appropriate size and make them either black or grey, at least on those paths that show the outline of your charge.
 
 When using the charge in the final shield, DrawShield will replace all of the visible stroke colour attributes with a light grey. (This also ensures that you charges are visible if the user wants to print an uncoloured version for colouring in).
 
-## Highlights and Shading
+### Highlights and Shading
 
 You can fill paths with pure black, pure white or any shade of gray if you want to highlight or darken a particular area. For example, creatures may their eyes drawn as a pure white background with a pure black pupil, these will be maintained "as is" in the final drawn image.
 
 If you want to provide simple shading (but **not** gradients) then you can create a path and fill it with any shade of gray with an opacity of less than 1. (I recommend that paths used for shading do not have visible strokes). Ensure that these shading paths are on top of the base colour and they will be left "as is" in the final drawn image, with the selected tincture visible through the shading as a slightly darker colour. For an example of this look at the charge `svg/charges/geometric/billet.svg`.
+
+### Getting Credited
+
+When drawing a shield on the "create" page of drawshield.net, the program includes information below the drawn image giving credit to the artist of any charges that were used in the image. It takes this information from the "metadata" in the SVG file, in particular the &lt;creator> descendant of the &lt;RDF> (Resource Description Framework) element. This sounds scary but there are two simple ways to ensure that this information appears in your file:
+
+1. In Inkscape, open the "Document Properties" window, click on the "Metadata" tab and type whatever you want into the field marked "Creator:"
+1. Copy the code below, replace the string (Drawshield internal) with whatever you want and place it as the first child of the top level &lt;svg> element in your file.
+
+```
+  <metadata>
+    <rdf:RDF>
+      <cc:Work rdf:about="">
+        <dc:format>image/svg+xml</dc:format>
+        <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+        <cc:license rdf:resource=""/>
+        <dc:title/>
+        <dc:creator>
+          <cc:Agent>
+            <dc:title>(Drawshield internal)</dc:title>
+          </cc:Agent>
+        </dc:creator>
+      </cc:Work>
+    </rdf:RDF>
+  </metadata>
+```
+
+## Charges with Multiple Postures
+
+Some charges, especially animals, can be drawn in a number of different stances, or "postures". DrawShield manages this situation by expanding the SVG naming convention. To take a very simple, there two variants of the charge "book", each in its own SVG file, with the file names:
+
+* `svg/charges/household/book-open.svg`
+* `svg/charges/household/book-closed.svg`
+
+Internally, DrawShield refers to words like "open" and "closed" as modifiers. A single charge can have several modifiers, for example _a lion rampant reguardant tail nowed_. When the program encounters this situation it looks at all of the files in the folder `svg/charges/lion/lion-*.svg` and applies a complicated algorithm to find the "best" match. (Best in this case including criteria like matching as many modifiers as possible, minimising any "unwanted" modifiers and weighting modifiers given first more highly).
+
+Again, in most cases you don't need to worry about this unless your charge comes in different forms; in which case just provide multiple SVG files with the modifiers as part of the file names.
+
+## Charges with Multiple Parts
+
+Some charges are made of component parts that can be given a different tincture from the main body
