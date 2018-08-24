@@ -6,7 +6,7 @@ This page explains how Drawshield uses SVG files as charges, and how the SVG fil
 
 ## Instant Start - For those in a Screaming Hurry
 
-Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths, colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/&lt;new-name>.svg`
+Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths, colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/<new-name>.svg`
 
 ***
 
@@ -14,7 +14,7 @@ Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlw
 
 Create a properly valid SVG file with height and width given in **Pixels** (as integers, i.e. no decimal points). Height and width can be anything as it will be scaled as necessary, I normally use around 500 x 500 pixels, but it does _not_ have to be square.
 
-Within the SVG draw your charge _using only basic &lt;path> elements_. Duplicate elements if needed, do not use the <use> element.
+Within the SVG draw your charge _using only basic &lt;path> elements_. Duplicate elements if needed, do not use the &lt;use> element.
 
 Do not use gradients or any fills other than flat colours (although you may use any opacity value). Do not use dashed strokes.
 
@@ -111,4 +111,3 @@ When using the charge in the final shield, DrawShield will replace all of the vi
 You can fill paths with pure black, pure white or any shade of gray if you want to highlight or darken a particular area. For example, creatures may their eyes drawn as a pure white background with a pure black pupil, these will be maintained "as is" in the final drawn image.
 
 If you want to provide simple shading (but **not** gradients) then you can create a path and fill it with any shade of gray with an opacity of less than 1. (I recommend that paths used for shading do not have visible strokes). Ensure that these shading paths are on top of the base colour and they will be left "as is" in the final drawn image, with the selected tincture visible through the shading as a slightly darker colour. For an example of this look at the charge `svg/charges/geometric/billet.svg`.
-
