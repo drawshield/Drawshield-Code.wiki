@@ -6,13 +6,13 @@ This page explains how Drawshield uses SVG files as charges, and how the SVG fil
 
 ## Instant Start - For those in a Screaming Hurry
 
-Download the file `svg/charges/geometric/annulet.svg`, modify it, colour it pure yellow, give it a new a new name and upload it to `svg/charges/submissions/<new-name>.svg`
+Download the file `svg/charges/geometric/annulet.svg`, modify it using only paths, colour it pure yellow, give it a new a new name and upload it to `svg/charges/submissions/<new-name>.svg`
 
 ***
 
 ## Quickstart - Simple charges for the Impatient Artist
 
-Create a properly valid SVG file with height and width given in **Pixels** (as integers, i.e. no decimal points). Height and width can be anything as it will be scaled as necessary, I normally use around 500 x 500 pixels, but it does have to be square.
+Create a properly valid SVG file with height and width given in **Pixels** (as integers, i.e. no decimal points). Height and width can be anything as it will be scaled as necessary, I normally use around 500 x 500 pixels, but it does _not_ have to be square.
 
 Within the SVG draw your charge _using only basic <path> elements_. Duplicate elements if needed, do not use the <use> element.
 
