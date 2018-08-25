@@ -8,7 +8,7 @@ This is quite a complex area but I have tried to present the information so that
 
 ## Instant Start - For those in a Screaming Hurry
 
-Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths, colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/<new-name>.svg`
+Download the file [`svg/charges/geometric/annulet.svg`](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/annulet.svg), modify it using only paths (I recommend **Inkscape**), colour it pure yellow, give it a new a new name and upload it to the GitHub repository folder `svg/charges/submissions/<new-name>.svg`
 
 ***
 
@@ -112,13 +112,13 @@ When using the charge in the final shield, DrawShield will replace all of the vi
 
 You can fill paths with pure black, pure white or any shade of gray if you want to highlight or darken a particular area. For example, creatures may their eyes drawn as a pure white background with a pure black pupil, these will be maintained "as is" in the final drawn image.
 
-If you want to provide simple shading (but **not** gradients) then you can create a path and fill it with any shade of gray with an opacity of less than 1. (I recommend that paths used for shading do not have visible strokes). Ensure that these shading paths are on top of the base colour and they will be left "as is" in the final drawn image, with the selected tincture visible through the shading as a slightly darker colour. For an example of this look at the charge `svg/charges/geometric/billet.svg`.
+If you want to provide simple shading (but **not** gradients) then you can create a path and fill it with any shade of gray with an opacity of less than 1. (I recommend that paths used for shading do not have visible strokes). Ensure that these shading paths are on top of the base colour and they will be left "as is" in the final drawn image, with the selected tincture visible through the shading as a slightly darker colour. For an example of this look at the charge [svg/charges/geometric/billet.svg](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/geometric/billet.svg).
 
 ### Getting Credited
 
 When drawing a shield on the "create" page of drawshield.net, the program includes information below the drawn image giving credit to the artist of any charges that were used in the image. It takes this information from the "metadata" in the SVG file, in particular the &lt;creator> descendant of the &lt;RDF> (Resource Description Framework) element. This sounds scary but there are two simple ways to ensure that this information appears in your file:
 
-1. In Inkscape, open the "Document Properties" window, click on the "Metadata" tab and type whatever you want into the field marked "Creator:"
+1. In Inkscape, open the "Document Properties" window, click on the "Metadata" tab and type whatever you want into the field marked "Creator:" OR
 1. Copy the code below, replace the string (Drawshield internal) with whatever you want and place it as the first child of the top level &lt;svg> element in your file.
 
 ```
@@ -143,8 +143,8 @@ When drawing a shield on the "create" page of drawshield.net, the program includ
 
 Some charges, especially animals, can be drawn in a number of different stances, or "postures". DrawShield manages this situation by expanding the SVG naming convention. To take a very simple, there two variants of the charge "book", each in its own SVG file, with the file names:
 
-* `svg/charges/household/book-open.svg`
-* `svg/charges/household/book-closed.svg`
+* [svg/charges/household/book-open.svg](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/household/book-open.svg)
+* [svg/charges/household/book-closed.svg](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/household/book-closed.svg)
 
 Internally, DrawShield refers to words like "open" and "closed" as modifiers. A single charge can have several modifiers, for example _a lion rampant reguardant tail nowed_. When the program encounters this situation it looks at all of the files in the folder `svg/charges/lion/lion-*.svg` and applies a complicated algorithm to find the "best" match. (Best in this case including criteria like matching as many modifiers as possible, minimising any "unwanted" modifiers and weighting modifiers given first more highly).
 
@@ -172,4 +172,31 @@ To create and name the required groups in **Inkscape** you can select the object
 
 Note that the program **only looks for groups** with feature ids. If you have a feature that is implemented by a single &lt;path> you will still need to group this single element and give the group the appropriate feature name.
 
-The arming sword ( `svg/charges/sword/arming-sword.svg`) is a good example of a charge with different features.
+The arming sword [svg/charges/sword/arming-sword.svg](https://github.com/karlwilcox/Drawshield-Code/blob/master/svg/charges/sword/arming-sword.svg) is a good example of a charge with different features.
+
+## Crowned charges
+
+Some animals are sometimes seen wearing crowns, for example the various lines. DrawShield currently has more 20 variants of the lion and a similar number of crown types. Rather than draw individually the 400+ possible combinations, the program includes a sneaky feature to make this simpler.
+
+If your charge might possibly wear a crown you can create an invisible rectangle in the position that a crown should be, and give it an "id" attribute with the value "crowned". The rectangle can be transformed (rotated, scaled etc.) as required. For example, this is the crown position used for the basic lion:
+
+```
+    <rect
+       width="83.408447"
+       height="37.267605"
+       x="177.62961"
+       y="2.7901289"
+       transform="matrix(0.99958079,-0.02895243,0.02895243,0.99958079,0,0)"
+       id="crowned"
+       style="fill:none;stroke:none" />
+```
+
+The height and width attributes obviously show big the crown should be, x and y are the location of the top left point of the rectangle, and in this case, the transform ensures that the crown is at a jaunty angle. Note the style attribute, which ensures that the rectangle is not visible.
+
+If the blazon includes a crown for that charge (e.g. _a lion gules ducally crowned or_) DrawShield will place a ducal crown such that it occupies the space occupied by the invisible rectangle and will apply the same transform.
+
+## Conclusion
+
+I realise that this all seems very complicated, but take each step only when you need to! Simple charges can be drawn in a simple fashion - things only get complicated with charges that have multiple postures and features and I have tried to explain all this above.
+
+As always, I am very pleased to help with anyone wanting to add charges, just get in touch!
