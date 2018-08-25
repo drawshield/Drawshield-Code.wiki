@@ -22,7 +22,7 @@ Do not use gradients or any fills other than flat colours (although you may use 
 
 You may use black, white or grey areas for highlighting, shadows etc.
 
-The area(s) that should take the given tincture for the charge should be given a "fill" attribute any of the following hex colours:
+The area(s) that should take the given tincture for the charge should be given a "fill" attribute with the value of any of the following hex colours:
 
 #ffff00  (Pure yellow)
 #ff0000  (Pure red)
@@ -85,7 +85,7 @@ Finally, when submitting the finished file it is preferred to use "File -> Save 
 
 It is safest if the drawing contains only &lt;path> elements. You can draw using any of the tools provided but ensure that the result is converted to a path afterwards. In **Inkscape** this can be done by selecting objects and using the menu item "Path -> Object to Path". 
 
-Paths may be transformed as required, but if you want to use multiple copies of the same path please ensure that you make full copies and not <use> elements. In **Inkscape** this means always using the menu item "Edit -> Duplicate" **NOT** "Edit -> Clone -> Create Clone". (If you find that you have used clones, or find it easier to work with them then you can convert to full duplicates at the end of your drawing, just select all items and use the menu item "Edit -> Clone -> Unlink Clone").
+Paths may be transformed as required, but if you want to use multiple copies of the same path please ensure that you make full copies and not &lt;use> elements. In **Inkscape** this means always using the menu item "Edit -> Duplicate" **NOT** "Edit -> Clone -> Create Clone". (If you find that you have used clones, or find it easier to work with them then you can convert to full duplicates at the end of your drawing, just select all items and use the menu item "Edit -> Clone -> Unlink Clone").
 
 You may use group elements <g> as much as you like, nested and transformed to any depth. 
 
