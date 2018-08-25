@@ -148,8 +148,28 @@ Some charges, especially animals, can be drawn in a number of different stances,
 
 Internally, DrawShield refers to words like "open" and "closed" as modifiers. A single charge can have several modifiers, for example _a lion rampant reguardant tail nowed_. When the program encounters this situation it looks at all of the files in the folder `svg/charges/lion/lion-*.svg` and applies a complicated algorithm to find the "best" match. (Best in this case including criteria like matching as many modifiers as possible, minimising any "unwanted" modifiers and weighting modifiers given first more highly).
 
+Note that common modifiers like _inverted_, _reversed_, _in bend_ and so on are managed through transforms which the program applies itself to the charges - you only need to provide modified charges if the actual appearance changes, not just its orientation.
+
 Again, in most cases you don't need to worry about this unless your charge comes in different forms; in which case just provide multiple SVG files with the modifiers as part of the file names.
 
 ## Charges with Multiple Parts
 
-Some charges are made of component parts that can be given a different tincture from the main body
+Some charges are made of component parts that can be given a different tincture from the main body, for example a sword is made up of a hilt (handle), pomell and blade and we can say things like _an arming sword argent hilt and pomell or_. Internally, DrawShield refers to these component parts as "features". To cater for situations like this DrawShield searches through the SVG code looking for a &lt;g> element with an "id" attribute matching the feature name, e.g.:
+
+```
+<g id="hilt">
+  <path fill="#ff0000" d=".... /> <!-- etc... -->
+</g>
+```
+
+The same rules for tincture colouring apply as with simple charges, any path inside the feature &lt;g> element that has a fill that is pure red, pure yellow, pure blue or pure green will be replaced by the tincture given for that feature in the blazon. I generally use the convention that the main "body" of a charge is coloured pure yellow, and I use the other pure colours to indicate parts that are features.
+
+Note that if you do not specify a feature tincture (e.g. just use _an arming sword argent_) then all features are given the same tincture as the body. If you want to, you can also group the main body with a &lt;g> element with the "id" value of "body" but this is not required, it is just for ease of identification when editing.
+
+Finally, you may find that it is not convenient to gather all the parts of the same feature into a single group (some parts of the feature might be behind the main body, with other parts drawn in front for example). Since "id" attributes **must be unique** you can append a digit to the feature name and hence have &lt;g> elements with id values of "hilt1" and "hilt2" for example.
+
+To create and name the required groups in **Inkscape** you can select the objects that make up the feature and use the menu item "Object -> Group" to place them all in the same group. You can then use the "Object Properties" window to set the "ID:" field to the required name. (Don't forget to press the "set" button after entering the name).
+
+Note that the program **only looks for groups** with feature ids. If you have a feature that is implemented by a single &lt;path> you will still need to group this single element and give the group the appropriate feature name.
+
+The arming sword ( `svg/charges/sword/arming-sword.svg`) is a good example of a charge with different features.
