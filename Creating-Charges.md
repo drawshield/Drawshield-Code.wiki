@@ -176,7 +176,7 @@ The arming sword [svg/charges/sword/arming-sword.svg](https://github.com/karlwil
 
 ## Crowned charges
 
-Some animals are sometimes seen wearing crowns, for example the various lines. DrawShield currently has more 20 variants of the lion and a similar number of crown types. Rather than draw individually the 400+ possible combinations, the program includes a sneaky feature to make this simpler.
+Some animals are sometimes seen wearing crowns, for example the various lions. DrawShield currently has more 20 variants of the lion and a similar number of crown types. Rather than draw individually the 400+ possible combinations, the program includes a sneaky feature to make this simpler.
 
 If your charge might possibly wear a crown you can create an invisible rectangle in the position that a crown should be, and give it an "id" attribute with the value "crowned". The rectangle can be transformed (rotated, scaled etc.) as required. For example, this is the crown position used for the basic lion:
 
@@ -191,7 +191,7 @@ If your charge might possibly wear a crown you can create an invisible rectangle
        style="fill:none;stroke:none" />
 ```
 
-The height and width attributes obviously show big the crown should be, x and y are the location of the top left point of the rectangle, and in this case, the transform ensures that the crown is at a jaunty angle. Note the style attribute, which ensures that the rectangle is not visible.
+The "height" and "width" attributes obviously show how big the crown should be, "x" and "y" are the location of the top left point of the rectangle, and in this case, the transform ensures that the crown is at a jaunty angle. Note the "style" attribute, which ensures that the rectangle is not visible.
 
 If the blazon includes a crown for that charge (e.g. _a lion gules ducally crowned or_) DrawShield will place a ducal crown such that it occupies the space occupied by the invisible rectangle and will apply the same transform.
 
