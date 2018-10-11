@@ -54,17 +54,17 @@ This option sets the outline shape of the shield, allowable values are:
 
 | Value | Shape |
 |-------|:-----:|
-| heater (default)| |
-| french| |
-| oval| |
-| lozenge| |
-| square| |
-| italian| |
-| swiss| |
-| english| |
-| german| |
-| polish| |
-| spanish| |
+| heater (default)|![Heater Shape](http://drawshield.net/create/img/heater.png)|
+| french|![Example Shape](http://drawshield.net/create/img/french.png) |
+| oval|![Example Shape](http://drawshield.net/create/img/oval.png) |
+| lozenge|![Example Shape](http://drawshield.net/create/img/lozenge.png) |
+| square|![Example Shape](http://drawshield.net/create/img/square.png) |
+| italian|![Example Shape](http://drawshield.net/create/img/italian.png) |
+| swiss|![Example Shape](http://drawshield.net/create/img/swiss.png) |
+| english|![Example Shape](http://drawshield.net/create/img/english.png) |
+| german|![Example Shape](http://drawshield.net/create/img/german.png) |
+| polish|![Example Shape](http://drawshield.net/create/img/polish.png) |
+| spanish|![Example Shape](http://drawshield.net/create/img/spanish.png) |
 
 
 
