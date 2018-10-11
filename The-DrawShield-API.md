@@ -76,9 +76,10 @@ This option sets the choice of colours to be used in displaying the shield. (The
 | wikipedia|![Example Palette](http://drawshield.net/create/img/wikipedia.png) |
 | emoji|![Example Palette](http://drawshield.net/create/img/emoji.png) |
 | wappenwiki|![Example Palette](http://drawshield.net/create/img/wappenwiki.png) |
+| outline|![Example Palette](http://drawshield.net/create/img/outline.png) |
 | bajuvarian|(N/A) |
 
-You can define your own colour palette, following the instructions on 
+You can define your own colour palette, following the instructions on this page.
 
 
 
