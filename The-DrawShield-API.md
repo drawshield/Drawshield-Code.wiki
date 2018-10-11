@@ -54,7 +54,7 @@ This option sets the outline shape of the shield, allowable values are:
 
 | Value | Shape |
 |-------|:-----:|
-| heater (default)|![Heater Shape](http://drawshield.net/create/img/heater.png)|
+| heater (default)|![Example Shape](http://drawshield.net/create/img/heater.png)|
 | french|![Example Shape](http://drawshield.net/create/img/french.png) |
 | oval|![Example Shape](http://drawshield.net/create/img/oval.png) |
 | lozenge|![Example Shape](http://drawshield.net/create/img/lozenge.png) |
@@ -65,6 +65,21 @@ This option sets the outline shape of the shield, allowable values are:
 | german|![Example Shape](http://drawshield.net/create/img/german.png) |
 | polish|![Example Shape](http://drawshield.net/create/img/polish.png) |
 | spanish|![Example Shape](http://drawshield.net/create/img/spanish.png) |
+
+### palette
+
+This option sets the choice of colours to be used in displaying the shield. (There is no defined meaning of heraldic colours other than, for example, "gules" is to be represented as something resembling "red"). Various authorities have developed their own colour choices and drawshield supports the following option values:
+
+| Value | Example Palette |
+|-------|:-----:|
+| drawshield (default)|![Example Palette](http://drawshield.net/create/img/drawshield.png)|
+| wikipedia|![Example Palette](http://drawshield.net/create/img/wikipedia.png) |
+| emoji|![Example Palette](http://drawshield.net/create/img/emoji.png) |
+| wappenwiki|![Example Palette](http://drawshield.net/create/img/wappenwiki.png) |
+| bajuvarian|(N/A) |
+
+You can define your own colour palette, following the instructions on 
+
 
 
 
