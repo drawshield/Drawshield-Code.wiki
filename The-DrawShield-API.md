@@ -79,8 +79,23 @@ This option sets the choice of colours to be used in displaying the shield. (The
 | outline|![Example Palette](http://drawshield.net/create/img/outline.png) |
 | bajuvarian|(N/A) |
 
-You can define your own colour palette, following the instructions on this page.
+You can define your own colour palette, following the instructions on [this page.](https://github.com/karlwilcox/Drawshield-Code/wiki/Colour-Palettes).
 
+### effect
+
+TBD
+
+### asfile
+
+TBD
+
+### printable
+
+TBD
+
+### stage
+
+(For debugging use only)
 
 
 
