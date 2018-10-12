@@ -83,19 +83,31 @@ You can define your own colour palette, following the instructions on [this page
 
 ### effect
 
-TBD
+DrawShield supports some simple effects to give your shield the appearance of being constructed in a particular material. These effects are achieved by applying an SVG filter, most of which are based on those built in to Inkscape whose authors I would like to thank. All the filters except plain (which actually means "no filter") affect the colour values set by the palette. To get just the pure colours from your chosen palette select the "plain" value for effect. The available values are:
+
+| Value | Example Effect | Explanation |
+|-------|:-----:|------]
+| shiny (default)|![Example Palette](http://drawshield.net/create/img/shiny.png)|Supposed to look like a metallic surface with a highlight in the top right and coloured shadows to lower left|
+| plain|![Example Palette](http://drawshield.net/create/img/plain.png) |No filters, show the pure colours from the palette.|
+| stone|![Example Palette](http://drawshield.net/create/img/stone.png) |Supposed to look like a slightly roughened stone surface that has been overpainted with the shield.|
+| plaster|![Example Palette](http://drawshield.net/create/img/plaster.png) |Supposed to look like the design has been embossed into wet plaster but isn't really very good!|
+| vellum|![Example Palette](http://drawshield.net/create/img/vellum.png) |Supposed to look like the design has been inked onto rough vellum (animal skin). I quite like this one!|
+
+Suggestions for new filters (ideally in the form of SVG code!) are very welcome.
 
 ### asfile
 
-TBD
+If this option is present then instead of returning the image the program will force the download of the image as a file, called "shield.svg", "shield.png" or "shield.jpg" depending on the setting of the "saveformat" option.
 
-### printable
+### saveformat
 
-TBD
+This option selects the file format for the "asfile" option, it takes the same values as "outputformat" above.
 
-### stage
+### printable (Deprecated)
 
-(For debugging use only)
+This option used to turn off the text shown to the bottom left of the shield when saving as a file. This happens automatically now so the option is no longer required.
+
+### stage (For debugging use only)
 
 
 
