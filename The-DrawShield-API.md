@@ -109,6 +109,14 @@ This option used to turn off the text shown to the bottom left of the shield whe
 
 ### stage (For debugging use only)
 
+This is of limited interest, but for completeness, the following values are available:
+
+* parser - return the XML parse tree only
+
+* references - return the XML parse tree with herald's knowledge applied and references resolved
+
+* links - as above, but with links to dictionary pages for recognised terms.
+
 
 
 
