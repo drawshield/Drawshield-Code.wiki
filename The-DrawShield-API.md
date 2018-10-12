@@ -86,7 +86,7 @@ You can define your own colour palette, following the instructions on [this page
 DrawShield supports some simple effects to give your shield the appearance of being constructed in a particular material. These effects are achieved by applying an SVG filter, most of which are based on those built in to Inkscape whose authors I would like to thank. All the filters except plain (which actually means "no filter") affect the colour values set by the palette. To get just the pure colours from your chosen palette select the "plain" value for effect. The available values are:
 
 | Value | Example Effect | Explanation |
-|-------|:-----:|------]
+|-------|:-----:|------|
 | shiny (default)|![Example Palette](http://drawshield.net/create/img/shiny.png)|Supposed to look like a metallic surface with a highlight in the top right and coloured shadows to lower left|
 | plain|![Example Palette](http://drawshield.net/create/img/plain.png) |No filters, show the pure colours from the palette.|
 | stone|![Example Palette](http://drawshield.net/create/img/stone.png) |Supposed to look like a slightly roughened stone surface that has been overpainted with the shield.|
