@@ -28,6 +28,12 @@ The high level choices made by the generator can be controlled by the user by se
 
 Note that the generator will apply its own set of default values, which may change, and are not all the same. In particular, you should **NOT ASSUME** that an argument that is not present means that those choices will not be available. If you want to ensure that a particular set of choices is NOT used, then you should explicitly provide the argument and set its value to "off".
 
+For example if you want to disallow the use of furs in your generated blazon you would use the following GET URL:
+
+`https://drawshield.net/include/randomblazon.php?tinc-furs=off
+
+All other options would take their default values.
+
 In the tables below columns show:
 
 * "Option" gives the name of the argument
@@ -46,3 +52,5 @@ Very crudely, the total number of possible blazons that might be generated can b
 |tinc-modern|Use modern colours (Copper, iron, buff...)|on,off (**off**)|10|
 |tinc-treatments|Use any two of the preceeding colours in one of a number of repeating patterns (Fretty, maily...)|on,off (on)|200|
 |tinc-furs|Use any of the known furs (Ermine, potent...)|on,off (on)|12|
+
+Note that furs and treatments will **only** appear as part of the field of the blazon (i.e. as the field itself, or as part of a divided field), never as the colouring for an ordinary or charge. For this reason you should set at least one of the first three choices to "on". (If you turn all three "off" then tinc-common will be forced back on).
