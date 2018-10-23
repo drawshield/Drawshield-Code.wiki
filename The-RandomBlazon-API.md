@@ -50,7 +50,7 @@ Very crudely, the total number of possible blazons that might be generated can b
 |tinc-common|Use the most common heraldic colours (Gules, azure...)|on,off (on)|7|
 |tinc-second|Use the secondary heraldic colours (Tenne, murrey...)|on,off (on)|11|
 |tinc-modern|Use modern colours (Copper, iron, buff...)|on,off (**off**)|10|
-|tinc-treatments|Use any two of the preceeding colours in one of a number of repeating patterns (Fretty, maily...)|on,off (on)|200|
+|tinc-treatments|Use any two of the preceeding colours in one of a number of repeating patterns (Fretty, maily...)|on,off (on)|420|
 |tinc-furs|Use any of the known furs (Ermine, potent...)|on,off (on)|12|
 
 Note that furs and treatments will **only** appear as part of the field of the blazon (i.e. as the field itself, or as part of a divided field), never as the colouring for an ordinary or charge. For this reason you should set at least one of the first three choices to "on". (If you turn all three "off" then tinc-common will be forced back on).
@@ -60,18 +60,28 @@ Note that furs and treatments will **only** appear as part of the field of the b
 |Option|Meaning|Values|Size|
 |------|-------|-------|--------|
 |div-chance|%-age likelyhood of a divided field (as opposed to a plain field)|0-100 (50)|n/a|
-|div-2part|Use the major two part divisions (per fess, per pale...)|on,off (on)|?|
-|div-3part|Use the major three part divisions (tierced in fess...)|on,off (on)|?|
-|div-bars|Use divisions made up of bars (barry, bendy...)|on,off (on)|?|
-|div-small|Use the smaller, less common divisions (Chape, chausse...)|on,off (on)|?|
-|div-edges|Vary the edge types (wavy, rayonny...)|on,off (on)|?|
-|div-counter|Allow two overlapping divisions, counterchanged|on,off (on)|?|
+|div-2part|Use the major two part divisions (per fess, per pale...)|on,off (on)|12|
+|div-3part|Use the major three part divisions (tierced in fess...)|on,off (on)|8|
+|div-bars|Use divisions made up of bars (barry, bendy...)|on,off (on)|6|
+|div-small|Use the smaller, less common divisions (Chape, chausse...)|on,off (on)|3|
+|div-pattern|Use divisions of over-lapping bars (Barry bendy...)|on,off (on)|8|
+|div-edges|Vary the edge types (wavy, rayonny...)|on,off (on)|400|
+|div-counter|Allow two overlapping divisions, counterchanged|on,off (on)|16|
 
-Obviously, a value of 0 for "div-chance" means that a divided field will never occur, while 100 means that it always will. If the value is greater than 0 then you should ensure that at least one of the options "div-2part", "div-3part", "div-bars" and "div-small" is set to "on". If all are turned off then "div-2part" will be forced back on.
+Obviously, a value of 0 for "div-chance" means that a divided field will never occur, while 100 means that it always will. If the value is greater than 0 then you should ensure that at least one of the remaining options is set to "on". If all are turned off then "div-2part" will be forced back on.
 
 ### Ordinary Choices
 
+|Option|Meaning|Values|Size|
+|------|-------|-------|--------|
+|ord-chance|%-age likelyhood of an ordinary appearing|0-100 (50)|n/a|
+|ord-common|Use common ordinaries (Fess, pale, bend...)|on,off (on)|12|
+|ord-multi|Use ordinaries made of multiple bars (bars,  pales...)|on,off (on)|8|
+|ord-minor|Use less common ordinaries (Canton, gyron...)|on,off (on)|6|
+|ord-rare|Use rarely seen ordinaries (Crancelin, gorge...)|on,off (on)|3|
+|ord-mods|Vary edges, add cottices etc. (nowy, voided...)|on,off (on)|8|
 
+As usual, if the chance of an ordinary appearing being greater than 0, and all the options being turned "off" then "ord-common" will be forced to "on".
 
 ## How It Works
 
@@ -107,4 +117,3 @@ The program can also chose from amongst a range of numbers, with the constructio
 `"3", "3", "3", "3", "4", "4", "4", "5", "5", "6"`
 
 Finally, the program also makes some decisions for artistic effect based on what has already been chosen, so for example if a charge is required and there is a large ordinary already present the program may place the charge on or around the ordinary rather than in the usual position centered in the field.
-
