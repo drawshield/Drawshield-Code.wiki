@@ -54,3 +54,23 @@ Very crudely, the total number of possible blazons that might be generated can b
 |tinc-furs|Use any of the known furs (Ermine, potent...)|on,off (on)|12|
 
 Note that furs and treatments will **only** appear as part of the field of the blazon (i.e. as the field itself, or as part of a divided field), never as the colouring for an ordinary or charge. For this reason you should set at least one of the first three choices to "on". (If you turn all three "off" then tinc-common will be forced back on).
+
+### Division Choices
+
+|Option|Meaning|Values|Size|
+|------|-------|-------|--------|
+|div-chance|%-age likelyhood of a divided field (as opposed to a plain field)|0-100 (50)|n/a|
+|div-2part|Use the major two part divisions (per fess, per pale...)|on,off (on)|?|
+|div-3part|Use the major three part divisions (tierced in fess...)|on,off (on)|?|
+|div-bars|Use divisions made up of bars (barry, bendy...)|on,off (on)|?|
+|div-small|Use the smaller, less common divisions (Chape, chausse...)|on,off (on)|?|
+|div-edges|Vary the edge types (wavy, rayonny...)|on,off (on)|?|
+|div-counter|Allow two overlapping divisions, counterchanged|on,off (on)|?|
+
+Obviously, a value of 0 for "div-chance" means that a divided field will never occur, while 100 means that it always will. If the value is greater than 0 then you should ensure that at least one of the options "div-2part", "div-3part", "div-bars" and "div-small" is set to "on". If all are turned off then "div-2part" will be forced back on.
+
+### Ordinary Choices
+
+
+
+
