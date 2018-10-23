@@ -73,4 +73,38 @@ Obviously, a value of 0 for "div-chance" means that a divided field will never o
 
 
 
+## How It Works
+
+The program may use any the following information to generate an appropriate blazon:
+
+* An analysis of the user's neural pathways
+* Trawling through browser history and email folders
+* Interviews with close family members
+* The PHP "rand" function
+
+(Okay, I'm joking, it only uses the last one!)
+
+The heart of the program is a large data structure known as the **lexicon** containing keys and arrays of strings. The strings are of the form:
+
+`"a {ord-common} {edge-all} {base-tincture}"`
+
+Where the items in curly braces are the key values of other arrays. For example, the {ord-common} key might contain strings such as:
+
+`"fess", "pale", "bend {sinister}"...`
+
+Sometimes the arrays of strings might contain empty strings, such as that for {sinister} which might contain:
+
+`"", "", "sinister"`
+
+The program starts from a "seed" string and repeatedly scans it for key values in curly braces. It replaces the braces and key with a randomly chosen item from the array of strings associated with that key in the lexicon. It will then recursively re-scan the new string replacing key values in braces until none remain. The final string is formatted and punctuated properly and returned as the output.
+
+Hence, with the example above, when the program encounters {ord-common} it might randomly chose "bend {sinister}" from the strings associated with that key. It will re-scan the string to find {sinister} and replace that with a randomly chosen item from the array with the key "sinister". This array contains two empty strings and the word "sinister", so in this case there is a one third chance that we end with "a bend sinister" and a two thirds chance that we end with "a bend".
+
+There are some additional complications such as ensuring that tinctures are not re-used in adjacent items. This is done by recording each use of a tincture in a global list; and, in addition, adding to the table the component colours if the chosen tincture is a fur. For example, if "ermine" ends up being chosen then the tinctures "ermine", "sable" and "argent" will be added to the list and not used again.
+
+The program can also chose from amongst a range of numbers, with the construction {n-m} where n and m are integers in ascending order. Large numbers are comparatively rare in heraldry so the program has a built-in preference for the lower end of the range. For example, the range {3-6} will be expanded into the set of choices:
+
+`"3", "3", "3", "3", "4", "4", "4", "5", "5", "6"`
+
+Finally, the program also makes some decisions for artistic effect based on what has already been chosen, so for example if a charge is required and there is a large ordinary already present the program may place the charge on or around the ordinary rather than in the usual position centered in the field.
 
