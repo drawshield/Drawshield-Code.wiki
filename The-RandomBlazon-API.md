@@ -92,8 +92,11 @@ As usual, if the chance of an ordinary appearing being greater than 0, and all t
 |chg-geom|Use geometric charges (mullet, triangle...)|on,off (on)|?|
 |chg-cross|Use some of the many styles of heraldic crosses as charges (tau, bottony...)|on,off (on)|?|
 |chg-bird|Use charges of various birds, possibly in different poses (chough, dove...)|on,off (on)|?|
+|chg-weapon|Use charges of weapons and related items (sword, pheon...)|on,off (TBD)|?|
+|chg-myth|Use charges of mythical creatures, possibly in different poses (dragon, basilisk...)|on,off (TBD)|?|
+|chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (TBD)|?|
+|chg-symbols|Use charges that represent various symbols (planet mars, alchemical...)|on,off (TBD)|?|
 |locate-chg|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
-
 
 As usual, if the chance of an charge appearing is greater than 0, and all the options being turned "off" then "chg-lion" will be forced to "on". There is a certain amount of interaction between ordinaries and charges - if both are chosen to appear then in some cases the charges will be placed on the ordinaries.
 
@@ -126,7 +129,7 @@ Hence, with the example above, when the program encounters {ord-common} it might
 
 There are some additional complications such as ensuring that tinctures are not re-used in adjacent items. This is done by recording each use of a tincture in a global list; and, in addition, adding to the table the component colours if the chosen tincture is a fur. For example, if "ermine" ends up being chosen then the tinctures "ermine", "sable" and "argent" will be added to the list and not used again.
 
-The program can also chose from amongst a range of numbers, with the construction {n-m} where n and m are integers in ascending order. Large numbers are comparatively rare in heraldry so the program has a built-in preference for the lower end of the range. For example, the range {3-6} will be expanded into the set of choices:
+The program can also chose from amongst a range of numbers, with the construction {n-m} where n and m are integers in ascending order. Large numbers are comparatively rare in heraldry so the program has a built-in preference for the lower end of the range. For example, the range {3-6} will be expanded into the set of choices below, one of which will be chosen randomly:
 
 `"3", "3", "3", "3", "4", "4", "4", "5", "5", "6"`
 
