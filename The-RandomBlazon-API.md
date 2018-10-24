@@ -65,8 +65,8 @@ Note that furs and treatments will **only** appear as part of the field of the b
 |div-bars|Use divisions made up of bars (barry, bendy...)|on,off (on)|6|
 |div-small|Use the smaller, less common divisions (Chape, chausse...)|on,off (on)|3|
 |div-pattern|Use divisions of over-lapping bars (Barry bendy...)|on,off (on)|8|
+|div-counter|Use two overlapping divisions, counterchanged|on,off (on)|16|
 |div-edges|Vary the edge types (wavy, rayonny...)|on,off (on)|400|
-|div-counter|Allow two overlapping divisions, counterchanged|on,off (on)|16|
 
 Obviously, a value of 0 for "div-chance" means that a divided field will never occur, while 100 means that it always will. If the value is greater than 0 then you should ensure that at least one of the remaining options is set to "on". If all are turned off then "div-2part" will be forced back on.
 
@@ -82,6 +82,8 @@ Obviously, a value of 0 for "div-chance" means that a divided field will never o
 |ord-mods|Vary edges, add cottices etc. (nowy, voided...)|on,off (on)|8|
 
 As usual, if the chance of an ordinary appearing being greater than 0, and all the options being turned "off" then "ord-common" will be forced to "on".
+
+The varying edges and cottices can only be applied to the larger ordinaries, which occur in the "ord-common" and "ord-multi" groups. If neither of these groups are "on" then "ord-mods" will not have any effect.
 
 ### Charge Choices
 
@@ -104,12 +106,12 @@ As usual, if the chance of an charge appearing is greater than 0, and all the op
 
 The program attempts to create a blazon exactly suited to the user's requirements by using:
 
-* An analysis of the user's neural pathways and brainwave patterns
-* A comprehensive trawl through the user's browser history and email folders
+* An analysis of their neural pathways and brainwave patterns
+* A comprehensive trawl through their browser history and email folders
 * Interviews with friends and close family members
 * Repeated applications of the PHP "rand()" function
 
-(Okay, I'm joking, it only uses the last one!)
+(Okay, I'm joking; it only uses the last one!)
 
 The heart of the program is a large data structure known as the **lexicon** containing keys and arrays of strings. The strings are of the form:
 
