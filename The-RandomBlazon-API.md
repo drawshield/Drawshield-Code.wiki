@@ -83,14 +83,28 @@ Obviously, a value of 0 for "div-chance" means that a divided field will never o
 
 As usual, if the chance of an ordinary appearing being greater than 0, and all the options being turned "off" then "ord-common" will be forced to "on".
 
+### Charge Choices
+
+|Option|Meaning|Values|Size|
+|------|-------|-------|--------|
+|chg-chance|%-age likelyhood of a charge appearing|0-100 (50)|n/a|
+|chg-lion|Use various poses of lions and their features (lion rampant...)|on,off (on)|12|
+|chg-geom|Use geometric charges (mullet, triangle...)|on,off (on)|?|
+|chg-cross|Use some of the many styles of heraldic crosses as charges (tau, bottony...)|on,off (on)|?|
+|chg-bird|Use charges of various birds, possibly in different poses (chough, dove...)|on,off (on)|?|
+|locate-chg|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
+
+
+As usual, if the chance of an charge appearing is greater than 0, and all the options being turned "off" then "chg-lion" will be forced to "on". There is a certain amount of interaction between ordinaries and charges - if both are chosen to appear then in some cases the charges will be placed on the ordinaries.
+
 ## How It Works
 
-The program may use any the following information to generate an appropriate blazon:
+The program attempts to create a blazon exactly suited to the user's requirements by using:
 
-* An analysis of the user's neural pathways
-* Trawling through browser history and email folders
-* Interviews with close family members
-* The PHP "rand" function
+* An analysis of the user's neural pathways and brainwave patterns
+* A comprehensive trawl through the user's browser history and email folders
+* Interviews with friends and close family members
+* Repeated applications of the PHP "rand()" function
 
 (Okay, I'm joking, it only uses the last one!)
 
