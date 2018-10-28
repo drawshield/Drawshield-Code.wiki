@@ -76,10 +76,10 @@ Obviously, a value of 0 for "div-chance" means that a divided field will never o
 |------|-------|-------|--------|
 |ord-chance|%-age likelyhood of an ordinary appearing|0-100 (50)|n/a|
 |ord-common|Use common ordinaries (Fess, pale, bend...)|on,off (on)|12|
-|ord-multi|Use ordinaries made of multiple bars (bars,  pales...)|on,off (on)|8|
-|ord-minor|Use less common ordinaries (Canton, gyron...)|on,off (on)|6|
-|ord-rare|Use rarely seen ordinaries (Crancelin, gorge...)|on,off (on)|3|
-|ord-mods|Vary edges, add cottices etc. (nowy, voided...)|on,off (on)|8|
+|ord-multi|Use ordinaries made of multiple bars (bars,  pales...)|on,off (on)|24|
+|ord-minor|Use less common ordinaries (Canton, gyron...)|on,off (on)|33|
+|ord-rare|Use rarely seen ordinaries (Crancelin, gorge...)|on,off (on)|16|
+|ord-mods|Vary edges, add cottices etc. (nowy, voided...)|on,off (on)|400|
 
 As usual, if the chance of an ordinary appearing being greater than 0, and all the options being turned "off" then "ord-common" will be forced to "on".
 
@@ -98,7 +98,8 @@ The varying edges and cottices can only be applied to the larger ordinaries, whi
 |chg-myth|Use charges of mythical creatures, possibly in different poses (dragon, basilisk...)|on,off (TBD)|?|
 |chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (TBD)|?|
 |chg-symbols|Use charges that represent various symbols (planet mars, alchemical...)|on,off (TBD)|?|
-|locate-chg|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
+|(TBD)|(Other charge groups still to add)|?|
+|loc-chance|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
 
 As usual, if the chance of an charge appearing is greater than 0, and all the options being turned "off" then "chg-lion" will be forced to "on". There is a certain amount of interaction between ordinaries and charges - if both are chosen to appear then in some cases the charges will be placed on the ordinaries.
 
