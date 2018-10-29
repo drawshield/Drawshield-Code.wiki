@@ -79,7 +79,7 @@ Very crudely, the total number of possible blazons that might be generated can b
 |tinc-modern|Use modern colours (Copper, iron, buff...)|on,off (**off**)|10|
 |tinc-treatments|Use any two of the preceeding colours in one of a number of repeating patterns (Fretty, maily...)|on,off (on)|420|
 |tinc-furs|Use any of the known furs (Ermine, potent...)|on,off (on)|12|
-|tinc-all|Turn all tinctures on or off (processed first)|on,off (n/a)|?|
+|tinc-all|Turn all tinctures on or off (processed first)|on,off (n/a)|(n/a)|
 
 Note that furs and treatments will **only** appear as part of the field of the blazon (i.e. as the field itself, or as part of a divided field), never as the colouring for an ordinary or charge. For this reason you should set at least one of the first three choices to "on". (If you turn all three "off" then tinc-common will be forced back on).
 
@@ -95,8 +95,11 @@ Note that furs and treatments will **only** appear as part of the field of the b
 |div-pattern|Use divisions of over-lapping bars (Barry bendy...)|on,off (on)|8|
 |div-counter|Use two overlapping divisions, counterchanged|on,off (on)|16|
 |div-edges|Vary the edge types (wavy, rayonny...)|on,off (on)|400|
+|div-all|Turn all divisions on or off (processed first)|on,off (n/a)|(n/a)|
 
 Obviously, a value of 0 for "div-chance" means that a divided field will never occur, while 100 means that it always will. If the value is greater than 0 then you should ensure that at least one of the remaining options is set to "on". If all are turned off then "div-2part" will be forced back on.
+
+If the "div-all" option is used this will be processed first. A value of "on" will set the "div-chance" option to its default setting (60), a value of "off" will set it to 0.
 
 ### Ordinary Choices
 
@@ -108,10 +111,13 @@ Obviously, a value of 0 for "div-chance" means that a divided field will never o
 |ord-minor|Use less common ordinaries (Canton, gyron...)|on,off (on)|33|
 |ord-rare|Use rarely seen ordinaries (Crancelin, gorge...)|on,off (on)|16|
 |ord-mods|Vary edges, add cottices etc. (nowy, voided...)|on,off (on)|400|
+|ord-all|Turn all ordinaries on or off (processed first)|on,off (n/a)|(n/a)|
 
 As usual, if the chance of an ordinary appearing being greater than 0, and all the options being turned "off" then "ord-common" will be forced to "on".
 
 The varying edges and cottices can only be applied to the larger ordinaries, which occur in the "ord-common" and "ord-multi" groups. If neither of these groups are "on" then "ord-mods" will not have any effect.
+
+If the "ord-all" option is used this will be processed first. A value of "on" will set the "ord-chance" option to its default setting (60), a value of "off" will set it to 0.
 
 ### Charge Choices
 
@@ -127,9 +133,12 @@ The varying edges and cottices can only be applied to the larger ordinaries, whi
 |chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (TBD)|?|
 |chg-symbols|Use charges that represent various symbols (planet mars, alchemical...)|on,off (TBD)|?|
 |(TBD)|(Other charge groups still to add)|?|
-|loc-chance|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
+|chg-loc-chance|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
+|chg-all|Turn all charges on or off (processed first)|on,off (n/a)|(n/a)|
 
 As usual, if the chance of an charge appearing is greater than 0, and all the options being turned "off" then "chg-lion" will be forced to "on". There is a certain amount of interaction between ordinaries and charges - if both are chosen to appear then in some cases the charges will be placed on the ordinaries.
+
+If the "chg-all" option is used this will be processed first. A value of "on" will set the "chg-chance" option to its default setting (60) and "chg-loc-chance" to 10 , a value of "off" will set both to 0.
 
 ## How It Works
 
