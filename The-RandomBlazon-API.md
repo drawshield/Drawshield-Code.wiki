@@ -59,6 +59,8 @@ If this is all too confusing and you don't understand what set of options you ar
 
 `https://drawshield.net/include/randomblazon.php?opt-all=off&tinc-common=on&tinc-second=on&div-all=on&show-opt=1`
 
+This will generate a random blazon as normal but will also list all the option settings afterwards.
+
 ## API Option Groups
 
 In the tables below columns show:
@@ -124,10 +126,10 @@ If the "ord-all" option is used this will be processed first. A value of "on" wi
 |Option|Meaning|Values|Size|
 |------|-------|-------|--------|
 |chg-chance|%-age likelyhood of a charge appearing|0-100 (50)|n/a|
-|chg-lion|Use various poses of lions and their features (lion rampant...)|on,off (on)|12|
-|chg-geom|Use geometric charges (mullet, triangle...)|on,off (on)|?|
-|chg-cross|Use some of the many styles of heraldic crosses as charges (tau, bottony...)|on,off (on)|?|
-|chg-bird|Use charges of various birds, possibly in different poses (chough, dove...)|on,off (on)|?|
+|chg-lion|Use various poses of lions and their features (lion rampant...)|on,off (on)|110|
+|chg-geom|Use geometric charges (mullet, triangle...)|on,off (on)|80|
+|chg-cross|Use some of the many styles of heraldic crosses as charges (tau, bottony...)|on,off (on)|120|
+|chg-bird|Use charges of various birds, possibly in different poses (chough, dove...)|on,off (on)|60|
 |chg-weapon|Use charges of weapons and related items (sword, pheon...)|on,off (TBD)|?|
 |chg-myth|Use charges of mythical creatures, possibly in different poses (dragon, basilisk...)|on,off (TBD)|?|
 |chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (TBD)|?|
