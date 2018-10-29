@@ -131,9 +131,9 @@ If the "ord-all" option is used this will be processed first. A value of "on" wi
 |chg-cross|Use some of the many styles of heraldic crosses as charges (tau, bottony...)|on,off (on)|120|
 |chg-bird|Use charges of various birds, possibly in different poses (chough, dove...)|on,off (on)|60|
 |chg-crown|Crown's, coronets and jewels (Naval, Ducal, orb...)|on,off (on)|30|
+|chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (on)|50|
 |chg-weapon|Use charges of weapons and related items (sword, pheon...)|on,off (TBD)|?|
 |chg-myth|Use charges of mythical creatures, possibly in different poses (dragon, basilisk...)|on,off (TBD)|?|
-|chg-animal|Use charges of animals that do not fall into other categories, possibly in different poses (fox, sheep...)|on,off (TBD)|?|
 |chg-symbols|Use charges that represent various symbols (planet mars, alchemical...)|on,off (TBD)|?|
 |(TBD)|(Other charge groups still to add)|?|
 |chg-loc-chance|%-age likelyhood that the charge is in a location other than centered on the field|0-100 (10)|6|
