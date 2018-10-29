@@ -22,17 +22,44 @@ The API can be invoked by either a GET or POST request to the URL:
 
 This will return a blazon in plain text which can be used as required, for example it could be re-submitted to the drawshield API to have it drawn in a variety of styles and sizes. With no arguments the generator will simply apply some default tailoring of the options and return a plain text, neatly formatted blazon.
 
-## API Options
+## Setting API Options
 
 The high level choices made by the generator can be controlled by the user by setting argument options, either in the GET or POST request. For simplicity I will refer to the GET format.
 
-Note that the generator will apply its own set of default values, which may change, and are not all the same. In particular, you should **NOT ASSUME** that an argument that is not present means that those choices will not be available. If you want to ensure that a particular set of choices is NOT used, then you should explicitly provide the argument and set its value to "off".
+There are two possible approaches to setting options:
 
-For example if you want to disallow the use of furs in your generated blazon you would use the following GET URL:
+* Accepting the default options and making individual changes if desired
+* Setting all options either on or off and setting your own choices
 
-`https://drawshield.net/include/randomblazon.php?tinc-furs=off
+### Using the default options
 
-All other options would take their default values.
+By default, the random generator will produce traditional heraldic forms. The default options are mostly "on", except for those things that are of more recent usage, or non-standard additions added by drawshield.net. For example, the modern tincture group is turned "off" by default.
+
+To use the default values no options are required, however if you wish to make minor changes, for example if you wish to use the default options but disallow the use of furs you can use a URL of the form:
+
+`https://drawshield.net/include/randomblazon.php?tinc-furs=off`
+
+### Setting All Options on or off
+
+The alternative approach is to set all of the options to a "known" state - either all on or all off and making individual changes as required. For example if you just want to generate random divided fields using only plain colours and shapes you can use a URL of the form:
+
+`https://drawshield.net/include/randomblazon?opt-all=off&tinc-common=on&tinc-second=on&div-chance=100&div-2part=on&div-3part=on`
+
+Note that the actual order of the arguments in the URL doesn't matter - "opt-all" will *always* be processed first.
+
+### Setting Groups of Options on or off
+
+Also, be aware that you can turn entire option groups on or off - see the details in the table below. For example, if you wanted to achieve something similar to the above but were less concerned about the type of division you could use a URL such as:
+
+`https://drawshield.net/include/randomblazon.php?opt-all=off&tinc-common=on&tinc-second=on&div-all=on`
+
+### Viewing the options
+
+If this is all too confusing and you don't understand what set of options you are using just add "show-opt=1" to your URL, for example:
+
+`https://drawshield.net/include/randomblazon.php?opt-all=off&tinc-common=on&tinc-second=on&div-all=on&show-opt=1`
+
+## API Option Groups
 
 In the tables below columns show:
 
@@ -52,6 +79,7 @@ Very crudely, the total number of possible blazons that might be generated can b
 |tinc-modern|Use modern colours (Copper, iron, buff...)|on,off (**off**)|10|
 |tinc-treatments|Use any two of the preceeding colours in one of a number of repeating patterns (Fretty, maily...)|on,off (on)|420|
 |tinc-furs|Use any of the known furs (Ermine, potent...)|on,off (on)|12|
+|tinc-all|Turn all tinctures on or off (processed first)|on,off (n/a)|?|
 
 Note that furs and treatments will **only** appear as part of the field of the blazon (i.e. as the field itself, or as part of a divided field), never as the colouring for an ordinary or charge. For this reason you should set at least one of the first three choices to "on". (If you turn all three "off" then tinc-common will be forced back on).
 
