@@ -65,6 +65,13 @@ This option sets the outline shape of the shield, allowable values are:
 | german|![Example Shape](http://drawshield.net/create/img/german.png) |
 | polish|![Example Shape](http://drawshield.net/create/img/polish.png) |
 | spanish|![Example Shape](http://drawshield.net/create/img/spanish.png) |
+| flag|![Example Shape](http://drawshield.net/create/img/flag.png) |
+
+### ar
+
+This option only makes a difference if the *flag* shape is chosen - it sets the proportions (aspect ratio)
+of the flag and can be specified either as a ratio (e.g. 9:10) or a decimal value (e.g. 0.9). The value is
+automatically constrained to sensible limits.
 
 ### palette
 
