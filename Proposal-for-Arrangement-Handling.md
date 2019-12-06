@@ -2,7 +2,7 @@
 
 ## Background
 
-This page is a placeholder for some thoughts about some new code to manage the arrangement of charges on the field. The placement of any given charge depends on many variables, not limited to:
+This page is a placeholder for some thoughts about some new code to manage the arrangement of charges on the field. The placement of any given charge depends on many criteria, not limited to:
 
 * How many other charges there are
 * The "shape" of the area available
