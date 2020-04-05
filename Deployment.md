@@ -14,4 +14,8 @@ There is a post-action hook which places the shortened git version id into a fil
 
 1) Is it possible to use github actions to trigger this process in response to something happening there? Possibly need some sort of release process...?
 
-2) Can we TBD...
+2) Can we set up one (or more?) test environments on the server as well? This could be selected by a tickbox (or a dropdown?) in the preferences pane which would direct the AJAX query to /include-test/drawshield.php (or whatever) instead.
+
+# Stand-alone deployment
+
+For standalone use (e.g. as a command line application) the entirety of the 'include' folder can be placed as required, all internal paths are relative to this folder. Note that if Imagemagick is not enabled in your PHP environment a run time error will be generated if you try to save a file in a format other than SVG.
