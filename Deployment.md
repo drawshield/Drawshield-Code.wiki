@@ -2,9 +2,14 @@
 
 The draw-code codebase is primarily intended for use on the DrawShield heraldry creation website, which is hosted on an Amazon AWS Lightsail instance. The current deployment process is crude, but simple:
 
-* Login to the AWS server via SSH (contact Karl for credentials)
-* cd /var/www/html/include
-* git pull
+1 Login to the AWS server via SSH (contact Karl for credentials)
+
+2 Execute the following bash commands:
+
+```bash
+cd /var/www/html/include
+git pull
+```
 
 And that’s it!
 
@@ -12,9 +17,9 @@ There is a post-action hook which places the shortened git version id into a fil
 
 ## Potential Improvements 
 
-1) Is it possible to use github actions to trigger this process in response to something happening there? Possibly need some sort of release process...?
+1 Is it possible to use github actions to trigger this process in response to something happening there? Possibly need some sort of release process...?
 
-2) Can we set up one (or more?) test environments on the server as well? This could be selected by a tickbox (or a dropdown?) in the preferences pane which would direct the AJAX query to /include-test/drawshield.php (or whatever) instead.
+2 Can we set up one (or more?) test environments on the server as well? This could be selected by a tickbox (or a dropdown?) in the preferences pane which would direct the AJAX query to /include-test/drawshield.php (or whatever) instead.
 
 # Stand-alone deployment
 
