@@ -14,6 +14,12 @@ The program should be run from the top level directory containing the drawshield
 
 `php drawshield.php azure a bend or`
 
+If there are no arguments the program will instead look for a file in the same folder named ‘debug.inc’. If this exists it will be “included” and hence should consist of PHP code. Most usefully this code should set the various values of the $options array, for example:
+
+`$options[“blazon”] = ”azure a bend or“;`
+
+You can also set other options as required. This is the suggested method for using a PHP debugger.
+
 # Options for GET and POST
 
 If the drawshield code is installed on a PHP enabled web-server it can be invoked either by a GET or a POST request. An equivalent GET request to the example above would be:
