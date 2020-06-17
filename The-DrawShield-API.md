@@ -100,8 +100,8 @@ DrawShield supports some simple effects to give your shield the appearance of be
 
 | Value | Example Effect | Explanation |
 |-------|:-----:|------|
-| shiny (default)|![Example Palette](http://drawshield.net/create/img/shiny.png)|Supposed to look like a metallic surface with a highlight in the top left and coloured shadows to lower right|
-| plain|![Example Palette](http://drawshield.net/create/img/plain.png) |No filters, show the pure colours from the palette.|
+| shiny|![Example Palette](http://drawshield.net/create/img/shiny.png)|Supposed to look like a metallic surface with a highlight in the top left and coloured shadows to lower right|
+| plain (default)|![Example Palette](http://drawshield.net/create/img/plain.png) |No filters, show the pure colours from the palette.|
 | stonework|![Example Palette](http://drawshield.net/create/img/stonework.png) |Supposed to look like a slightly roughened stone surface that has been overpainted with the shield.|
 | plaster|![Example Palette](http://drawshield.net/create/img/plaster.png) |Supposed to look like the design has been embossed into wet plaster but isn't really very good!|
 | vellum|![Example Palette](http://drawshield.net/create/img/vellum.png) |Supposed to look like the design has been inked onto rough vellum (animal skin). I quite like this one!|
