@@ -1,3 +1,7 @@
+# Architecture Overview
+
+
+
 # Deployment to the Drawshield.net Server
 
 The draw-code codebase is primarily intended for use on the DrawShield heraldry creation website, which is hosted on an Amazon AWS Lightsail instance. The current deployment process is crude, but simple:
