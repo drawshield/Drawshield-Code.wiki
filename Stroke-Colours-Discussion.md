@@ -30,7 +30,7 @@ It has been suggested that this could be improved as some charges look better wi
 
 Although apparantely simple this has the following (not insurmountable) issues:
 
-* We would probably need at least two default colours, one to be used with light tinctures, the other for dark. Alternatively we could define a stroke-colour for each of the heraldic colours.
+* We would probably need at least two default colours, one to be used with light tinctures, the other for dark. Alternatively we could define a stroke-colour for each of the heraldic colours. **UPDATE** Alternatively we could apply colour theory to create a "contrasting" or "complementary" colour algorithmically. This would be an update to rgb() in tincture.inc.
 * At the moment the stroke is applied globally to all parts of the charge, we would need to change this to cater for features that are in a different colour from the main part of the charge and so would need a different stroke colour
 
 I guess the main criticism of this approach is that the "one size fits all" approach doesn't necessarily work, e.g. simple shapes outlined in black above.
