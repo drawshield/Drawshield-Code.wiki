@@ -20,7 +20,7 @@ As far as I am aware there are no heraldic precendents or guidance here, so we m
 
 Also, I am restricting this discussion to heraldic colours only (so not concerned with, for example, the named web colours).
 
-## Discussion
+## Current Issues
 
 It has been suggested that this could be improved as some charges look better with, for example black strokes - however some charges, notably simple geometric shapes look too intrusive if this is done globally. Note also the considerations above.
 
@@ -49,5 +49,20 @@ This does have the problem that features that, for example, are separately colou
 
 ## 4) Add Stroke Information the Charge Metadata
 
+Charges (and charge groups) can have metadata associated with them, for example this is things like their proper colour, which way they "face", how much they can flex etc. We could add a new metadata item, stroke colour. This could be an actual colour or, perhaps more usefully, a "stroke hint" like "use contrasting strokes on me", or "use subdued strokes on me".
 
+This could be combined with 1) above where for each heraldic colour we can define a "contrast" stroke colour a "subdued" stroke colour and a preferred stroke colour. The latter would be used if there is no metadata for the current charge (or we could just default to the contrast colour)
+
+## 5) Some Combination of the Above
+
+There's no particular reason (other than development time!) that we couldn't do ALL of the above, although it starts to get a bit complicated to explain to the users!
+
+# Discussion
+
+Thoughts and comments welcome.
+
+Doing 3) only is easy, it dumps the problem on the user and makes it go away, but I do agree that we perhaps should do something else as well as those lions do look so much better stroked in black!
+
+
+,
 
