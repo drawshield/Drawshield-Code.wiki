@@ -26,7 +26,13 @@ A shape is defined by a starting point reprseented by X and Y coordinates and a 
 
 ![Vector Directions](https://drawshield.net/include/docs/shape-spec.png)
 
-Let us consider a very simple example and try to describe a _fess_, which we want to be horizontal bar 300 units high and cenetered
+Note that if you consider the direction of travel then the "inside" of the shape that you want to draw is on the right hand side, the "outside" is on the left hand side. Or you can just recall the diagram above and remember always to work around your shape in a clockwise direction.
 
-We can start at any point, but must proceed in a clockwise direction to ensure that "inside" and "outside" are correct. Let us start at the top left of the fess, which will be the point 
+Let us consider a very simple example and try to describe a _fess_, which we want to be horizontal bar 300 units high and positioned vertically in the center of the field - for a plain fess we are aiming for something like:
+
+![Plain Fess](https://drawshield.net/include/docs/fess-plain.png)
+
+(In the diagram the thicker lines are spaced 100 "units" apart, the thinner lines 50 "units" - you can create this for yourself whenever required by specifying the "fake" ordinary _grid_ which can take any plain colour).
+
+So we need to describe the outline of this shape, using the directions from the diagram above, in a clockwise fashion
 
