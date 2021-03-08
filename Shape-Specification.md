@@ -24,7 +24,7 @@ Becuase ordinaries and divisions usually<sup>(1)</sup> occupy the same position 
 
 A shape is defined by a starting point reprseented by X and Y coordinates and a series of connected edges represented by vectors consisting of a direction and a length. To keep things simple (at the cost of reducing some functionality) vector directions are restricted to multiples of 45 degrees and are represented by a letter from A to H, as shown in the diagram below.
 
-![Vector Directions](/img/shape-directions.png)
+![Vector Directions](https://drawshield.net/include/docs/shape-spec.png)
 
 Let us consider a very simple example and try to describe a _fess_, which we want to be horizontal bar 300 units high and cenetered
 
