@@ -34,5 +34,20 @@ Let us consider a very simple example and try to describe a _fess_, which we wan
 
 (In the diagram the thicker lines are spaced 100 "units" apart, the thinner lines 50 "units" - you can create this for yourself whenever required by specifying the "fake" ordinary _grid_ which can take any plain colour).
 
-So we need to describe the outline of this shape, using the directions from the diagram above, in a clockwise fashion
+So we need to describe the outline of this shape, using the directions from the diagram above, in a clockwise fashion. We can start at any point, I have chosen to start at the top left of the shape, so we start the shape specification with X-100Y350. 
+
+WAIT! Why not start at X0? This is related to the _fimbriation_ of ordinaries, where they are separated from the field by a coloured edge. This is achieved in SVG by using the "stroke" attribute set to a reasonable width and to the desired colour. But recall that fimbriation separates the shape from the *field*, not the edge of the shield. I.e. we only want to see fimbriation on the top and bottom edges. SVG doesn't support different strokes on path elements so we cheat and put the ends outside of the field. They are still given a stroke but since the final shape is clipped to the shape of the shield we don't see them, and get the proper fimbriation we require. You will find that most ordinaries use this trick and hence extend beyond the boundaries of the field.
+
+So we have our start point at X-100Y350, we then need to use our vectors to describe our route around the shape. This is quite straightforward, looking at our vector diagram we see that we need to go in direction "A" for 1200 units (100 to the edge of the field, 1000 across the field and 100 beyond the further edge). Then in direction "c" for 300 units, "E" for 1200 and finally "d" for 300 units brings us back to the start point. You can see the complete route in the diagram below.
+
+![Fess Shape Specification example](https://drawshield.net/include/docs/fess-example.png)
+
+Thus our shape specification for a fess is *X-100Y350A1200c300E1200d300*
+
+A couple of obvious questions:
+
+1) Do we have to always end at the start point? No - the final path is always automatically closed, but it is good practice to provide a closed shape specification anyway.
+
+2) Why are some of the vector directions given in lower case? Becuase they are clipped away, we never see them, hence there is no point applying a variant edge to them, e.g. if the fess is _wavy_ we only need to draw the wavy edge on top and bottom, not on the ends, so we specify those in lower case. Lower case vectors are always just drawn with straight path segments.
+
 
