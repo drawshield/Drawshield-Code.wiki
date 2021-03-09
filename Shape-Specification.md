@@ -56,6 +56,18 @@ So now we have our shape specification, we need to turn this into an SVG path, b
 
 (In the discussion below, and the associated code I tend use the terms "edge" and "linetype" interchangeably, they both mean the same thing)
 
+Here are some examples of variant edges:
+
+![Wavy](https://drawshield.net/catalog/edges/common//wavy.png)
+
+![Angled](https://drawshield.net/catalog/edges/common//angled.png)
+
+![Arched](https://drawshield.net/catalog/edges/common//arched.png)
+
+![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
+
+![Escartelly](https://drawshield.net/catalog/edges/common//escartelly.png)
+
 The shape specification above gives us an overall shape, but we now need to draw that shape with the variant edge type, with the end result being an SVG path. For this, we provide a linetype specification. Before I explain this, let us first note that there are different categories of linetype:
 
 * lines where there is a repeated pattern - e.g. _wavy_, _indented_ (and most others)
@@ -72,7 +84,7 @@ This matters because of the "joins" to the next segment, especially if this join
 
 (There are in fact even more complications, but we introduce these when we talk about flags later.)
 
-Each variant edge type is defined by an encoded string, with each part separated by a ':', for example:
+Each variant edge type is defined by an encoded string, with each part separated by a ':', for example, angled is specified as follows:
 
 `0:100:i:o:h50v-{S}h50:O1`
 
@@ -104,7 +116,7 @@ This is a single character with the same meanings as above
 
 ### Path section (required)
 
-This is an arbitrary length section of an SVG path, it should be a valid fragment of an SVG path element "d" attribute and *must* use relative motions. Most paths involve extensive use of the substution values described below.
+This is an arbitrary length section of an SVG path, it should be a valid fragment of an SVG path element "d" attribute and *must* use relative motions. Movement should be horizontally, from left to right, i.e. in the *A* vector direction. Most paths involve extensive use of the substution values described below.
 
 ### Flags (optional)
 
@@ -112,9 +124,39 @@ This is a two character section with the following meanings (the '1' is redundan
 
 * U1 - This linetype should only appear on the "upper" edges of the shape (even if the shape spec suggests otherwise). This is mostly for _embattled_ and friends which should only appear on the lower side of things if given explicitly.
 
-* R1 - 
+* R1 / O1 - How the linetype should appear on the "opposite" edge, see discussion below. 
 
+## Substitution values
 
+The whole of the linetype specification can make use of substitution values, these are denoted by braces, with the value to be substituted, optionally followed by an arithmetical operation. There are two possible substitution values:
+
+* S - The requested "size" of the edge features, basically the vertical height of the feature above and below the plain edge. This has a default value of 60 but can be overridden to fit on smaller objects like _barrulets_ or _cottices_.
+
+* D - The total length of the edge (e.g. for the vector A1200, D has the value 1200)
+
+The arithmetic operation can either '*' (multiply) or '/' (divide) and must be immediately followed by an integer or floating point value. So for example, the fragment of path:
+
+`v{S/2}`
+
+Would, with the default size value of 60 be replaced in the output by the string:
+
+`v30`
+
+Note that if you want a *negative* value of a substituted variable is easier to do `-{S}` than `{S*-1}` but both work.
+
+## Example Decoded
+
+With this, we can now make sense of the example given above for the "Angled" edge:
+
+`0:100:i:o:h50v-{S}h50:O1`
+
+This edge is drawn once in the center (0:), it is 100 units long (100:), it starts inside the shape 'i:', ends outside the shape 'o' and consists of 3 path movements, right 50 units, up by the size value, right a further 50 units (hence the overall length of 100 units). Finally there is a flag which shows what should happen on the opposite edge.
+
+## The "Opposite" Edge
+
+![Indented](https://drawshield.net/catalog/edges/common//indented.png)
+
+![Engrailed](https://drawshield.net/catalog/edges/common//engrailed.png)
 
 To be continued...
 
