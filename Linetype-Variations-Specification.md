@@ -111,18 +111,6 @@ Dancetty | Engrailed
 -------  | -------
 ![Dancetty](https://drawshield.net/catalog/edges/common//dancetty.png) | ![Engrailed](https://drawshield.net/catalog/edges/common//engrailed.png)
 
-## Related Function Calls
-
-The Shape Specification is actually quite a useful format, and over time I have written a few helpful functions that use it.
-
-`function makePath2 ( $shapeSpec, $lineType, $size = 60 )` takes a shape specification as a string, the name of the linetype and optional size and returns a guaranteed valid value that can be placed directly in the "d" attribute of an SVG path element. This is main use of Shape Specifications, returning any of the 70+ major oridinaries and divisions with any of 30+ edge variations, and takes into account flag heights. The horrible, horrible code that does is all contained in `linetypes.inc`.
-
-`function makeVoid ( $spec, $lineType = 'none', $featureSize = 50, $offsetSize = 30 )` like makePath2, returns a "d" value but with the inside "cut away" to create a _voided_ version of the shape. offsetSize is basically how "thick" the remaining part of the original shape is.
-
-`function createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
-
-These last two functions live in `ordinaries.inc` as they are mainly used on ordinaries.
-
 
 ## Excuses and Apologies
 
