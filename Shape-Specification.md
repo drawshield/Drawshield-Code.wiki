@@ -44,9 +44,9 @@ Thus our shape specification for a fess is *X-100Y350A1200c300E1200d300*
 
 A couple of obvious questions:
 
-1) Do we have to always end at the start point? No - the final path is always automatically closed, but it is good practice to provide a closed shape specification anyway.
+1) Do we have to always end at the start point? No - the final path is automatically closed, but it is good practice to provide a closed shape specification anyway.
 
-2) Why are some of the vector directions given in lower case? Becuase they are clipped away, we never see them, hence there is no point applying a variant edge to them, e.g. if the fess is _wavy_ we only need to draw the wavy edge on top and bottom, not on the ends, so we specify those in lower case. Lower case vectors are always just drawn with straight path segments.
+2) Why are some of the vector directions given in lower case? Because they are clipped away, we never see them, hence there is no point applying a variant edge to them, e.g. if the fess is _wavy_ we only need to draw the wavy edge on top and bottom, not on the ends, so we specify those in lower case. Lower case vectors are always just drawn with straight path segments.
 
 ### Height substitution
 
@@ -83,28 +83,29 @@ At the moment the only "workaround" is to not use the shape specification for or
 
 Secondly, this specification does *NOT* support curves, or more generally, putting variant linetypes along an arbitrary path which includes arcs or bezier curves. So for example it cannot be used for bordures, which must follow the curved edges of the shield. The mathematics of doing this are somewhat beyond my current capabilities, 😕 .
 
-There is a crude workaround in which the program will check for the existence of a "pre-constructed" shape in `svg/ordinaries/bordures`. So if the user is using a heater shaped shield and asks for a _bordure engrailed_ then the program will look in that folder for a file called `heater-engrailed.svg' and use that. Sadly, there are about 15 current shield shapes and at least 10 commonly found edges on bordures so that is 150 variations. And if we are being strictly heraldic, bordures do *below* the chief if one is present, which is a different shield shape, impaled shields are different shapes also; and thus there are at least 450 drawings to be to cover the most common eventualities. To date I have done, err, about 8. 😬 
+There is a crude workaround in which the program will check for the existence of a "pre-constructed" shape in `svg/ordinaries/bordures`. So if the user is using a heater shaped shield and asks for a _bordure engrailed_ then the program will look in that folder for a file called `heater-engrailed.svg' and use that. Sadly, there are about 15 current shield shapes and at least 10 commonly found edges on bordures so that is 150 variations. And if we are being strictly heraldic, bordures do *below* the chief if one is present, which is a different shield shape, impaled shields are different shapes also; and thus there are at least 450 drawings to be able to cover the most common eventualities. To date I have done, err, about 8. 😬 
 
 ## 2 - Additional Flags
 
 The following flags are available, they can be appear anywhere in the shape specification but *must* be followed by a number, just like other parts of the shape specification
 
-* Z - value 0 means do NOT close the path, 1 means close path (default)
+* Z - value 0 means do NOT automatically close the path, 1 means close path (default)
 * U - value 1 means override the limitation to only draw on upper edges, all edges are drawn (for the chief embattled)
+* O - value 1 means don't do an offset. I have no idea why...
 * Q - value 1 means this is a quarterly style division, so rotate features appropriately
 * V - value 1 means this is chevron style ordinary or division, so rotate features appropriately
 
-(To be honest I can't remember exactly how the last two work but they are needed in these limited circumstances, so leave them as they are)
+(To be honest I can't remember exactly how the last two work either but they are needed in these limited circumstances, so leave them as they are - to see the effects look at _quarterly angled_ and _per chevron angled_ as examples)
 
 ## 3 - Related Function Calls
 
-The Shape Specification is actually quite a useful format, and over time I have written a few helpful functions that use it.
+These are functions that implement the Shape Specification functionality.
 
-`function makePath2 ( $shapeSpec, $lineType, $size = 60 )` takes a shape specification as a string, the name of the linetype and optional size and returns a guaranteed valid value that can be placed directly in the "d" attribute of an SVG path element. This is main use of Shape Specifications, returning any of the 70+ major oridinaries and divisions with any of 30+ edge variations, and takes into account flag heights. The horrible, horrible code that does is all contained in `linetypes.inc`.
+`makePath2 ( $shapeSpec, $lineType, $size = 60 )` takes a shape specification as a string, the name of the linetype and optional size and returns a guaranteed valid value that can be placed directly in the "d" attribute of an SVG path element. This is main use of Shape Specifications, returning any of the 70+ major oridinaries and divisions with any of 30+ edge variations, and takes into account flag heights. The horrible, horrible code that does is all contained in `linetypes.inc`.
 
-`function makeVoid ( $spec, $lineType = 'none', $featureSize = 50, $offsetSize = 30 )` like makePath2, returns a "d" value but with the inside "cut away" to create a _voided_ version of the shape. offsetSize is basically how "thick" the remaining part of the original shape is. The inside edge of a voided shape is always straight, the outside edge will be drawn with the specified lineType.
+`makeVoid ( $spec, $lineType = 'none', $featureSize = 50, $offsetSize = 30 )` like makePath2, returns a "d" value but with the inside "cut away" to create a _voided_ version of the shape. offsetSize is basically how "thick" the remaining part of the original shape is. The inside edge of a voided shape is always straight, the outside edge will be drawn with the specified lineType.
 
-`function createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
+`createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
 
 These last two functions live in `ordinaries.inc` as they are mainly used on ordinaries.
 
