@@ -3,9 +3,9 @@ So now we have our shape specification, we need to turn this into an SVG path, b
 
 ## The Edge Variant Specification
 
-(In the discussion below, and the associated code I tend use the terms "edge" and "linetype" interchangeably, they both mean the same thing)
+(In the discussion below, I try to use the term "edge" to mean one of the vectors from the Shape Specification and "linetype" to mean the pattern shown along that edge.)
 
-Here are some examples of variant edges:
+Here are some examples of variant linetypes:
 
 Linetype Name | Example
 ------------- | -------
@@ -15,11 +15,13 @@ Arched | ![Arched](https://drawshield.net/catalog/edges/common//arched.png)
 Nowy | ![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
 Escartelly | ![Escartelly](https://drawshield.net/catalog/edges/common//escartelly.png)
 
-The shape specification above gives us an overall shape, but we now need to draw that shape with the variant edge type, with the end result being an SVG path. For this, we provide a linetype specification. Before I explain this, let us first note that there are different categories of linetype:
+The shape specification above gives us an overall shape made up of edges, but we now need to draw that shape with the edges replaced by the give linetype, with the end result being an SVG path. 
 
-* lines where there is a repeated pattern - e.g. _wavy_, _indented_ (and most others)
-* lines in which there is some sort of central "feature", e.g. _angled_, _nowy_
-* lines which have a single "feature" extending the whole length, e.g. _arched_, _double arched_
+Each of the linetype variations is provided as a linetype specification. Before I explain this, let us first note that there are different categories of linetype:
+
+* linetypess where there is a repeated pattern - e.g. _wavy_, _indented_ (and most others)
+* linetypes in which there is some sort of central "feature", e.g. _angled_, _nowy_
+* linetypes which have a single "feature" extending the whole length, e.g. _arched_, _double arched_
 
 Secondly, let use also note that any edge can end at one of three points
 
@@ -79,7 +81,7 @@ The whole of the linetype specification can make use of substitution values, the
 
 * S - The requested "size" of the edge features, basically the vertical height of the feature above and below the plain edge. This has a default value of 60 but can be overridden to fit on smaller objects like _barrulets_ or _cottices_.
 
-* D - The total length of the edge (e.g. for the vector A1200, D has the value 1200)
+* D - The total length of the edge (e.g. for the vector `A1200`, D has the value 1200)
 
 The arithmetic operation can either '*' (multiply) or '/' (divide) and must be immediately followed by an integer or floating point value. So for example, the fragment of path:
 
@@ -101,7 +103,7 @@ This edge is drawn once in the center (0:), it is 100 units long (100:), it star
 
 ## The "Opposite" Edge
 
-One of the additional complexities is how each edge shape should be treated on the "opposite" side. The 'O' and 'R' flags control this
+One of the additional complexities is how each edge shape should be treated on the "opposite" side. The 'O' and 'R' flags control this, examples below TODO from here...
 
 Angled | Nowy
 ------ | ----
