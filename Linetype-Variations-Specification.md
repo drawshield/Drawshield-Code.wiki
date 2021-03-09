@@ -8,6 +8,7 @@ So now we have our shape specification, we need to turn this into an SVG path, b
 Here are some examples of variant edges:
 
 Linetype Name | Example
+------------- | -------
 Wavy | ![Wavy](https://drawshield.net/catalog/edges/common//wavy.png)
 Angled | ![Angled](https://drawshield.net/catalog/edges/common//angled.png)
 Arched | ![Arched](https://drawshield.net/catalog/edges/common//arched.png)
@@ -103,9 +104,11 @@ This edge is drawn once in the center (0:), it is 100 units long (100:), it star
 One of the additional complexities is how each edge shape should be treated on the "opposite" side. The 'O' and 'R' flags control this
 
 Angled | Nowy
+------ | ----
 Angled | ![Angled](https://drawshield.net/catalog/edges/common//angled.png) | ![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
 
 Dancetty | Engrailed
+-------  | -------
 ![Dancetty](https://drawshield.net/catalog/edges/common//dancetty.png) | ![Engrailed](https://drawshield.net/catalog/edges/common//engrailed.png)
 
 ## Related Function Calls
