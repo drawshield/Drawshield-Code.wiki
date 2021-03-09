@@ -2,7 +2,7 @@
 
 ## Background
 
-DrawShield uses SVG data to render shield images. In the case of charges, the program simply uses an SVG source file and embeds this in the output, changing fills as required. This approach is not ideal for ordinaries and divisions as there are potentially, tens of thousands of variations. Consider that there are around 40 ordinaries, 30 divisions and many of these support 30 variant edges, and can be fimbriated, with 1, 2 or 3 cottices, and those cottices themselves can have variant edge types...
+DrawShield uses SVG data to render shield images. In the case of charges, the program simply uses an SVG source file and embeds this in the output, changing fills as required. This approach is not ideal for ordinaries and divisions as there are potentially, tens of thousands of variations. Consider that there are around 40 ordinaries, 30 divisions and many of these support 40+ variant edges, and can be fimbriated, with 1, 2 or 3 cottices, and those cottices themselves can have variant edge types...
 
 To bring some order to this we combine two elements to create an ordinary or a division:
 
@@ -58,6 +58,8 @@ Instead of a fixed number after the vector direction we can instead specify that
 
 All shields are assumed to be 1000 units high (to leave space at the bottom for the pointy bit), so on a shield this produces exactly the same result as the version with fixed numbers (35% of 100 is 350, 30% is 300). However, on a flag of, for example, ratio 1:2, the available height is now 500 units. The height substitution gives a Y starting point of 175 and a fess height of 150 units, which is exactly what we want.
 
+There are also some flags for special purposes but these are pretty obscure and you shouldn't really need them so I have discussed them in an appendix only.
+
 ## Conclusion
 
 This may seem like quite a long-winded way to produce what, in most cases will just be simple rectangular shape, however consider that by the use of the functions below that shape specification allows us to produce:
@@ -73,7 +75,28 @@ If all you want to do is create more shapes that can be given variant edge types
 
 # Appendices
 
-## 1 - Related Function Calls
+## 1 - Limitations and Issues
+
+Most obviously, the Shape Specification can only be used to create shapes where the lines are at angle which are multiples of 45 degrees. This is actually a limitation of the code that applies the linetype specifications *NOT* this shape specification format, which could easily be extended to handle, for example `Rnn,ddd` where nn is the angle in degrees of the vector and ddd is the distance.
+
+At the moment the only "workaround" is to not use the shape specification for ordinaries and divisions that do not use 45 degree angles, for example the pile. These are just specified directly in the code as SVG paths.
+
+Secondly, this specification does *NOT* support curves, or more generally, putting variant linetypes along an arbitrary path which includes arcs or bezier curves. So for example it cannot be used for bordures, which must follow the curved edges of the shield. The mathematics of doing this are somewhat beyond my current capabilities, 😕 .
+
+There is a crude workaround in which the program will check for the existence of a "pre-constructed" shape in `svg/ordinaries/bordures`. So if the user is using a heater shaped shield and asks for a _bordure engrailed_ then the program will look in that folder for a file called `heater-engrailed.svg' and use that. Sadly, there are about 15 current shield shapes and at least 10 commonly found edges on bordures so that is 150 variations. And if we are being strictly heraldic, bordures do *below* the chief if one is present, which is a different shield shape, impaled shields are different shapes also; and thus there are at least 450 drawings to be to cover the most common eventualities. To date I have done, err, about 8. 😬 
+
+## 2 - Additional Flags
+
+The following flags are available, they can be appear anywhere in the shape specification but *must* be followed by a number, just like other parts of the shape specification
+
+* Z - value 0 means do NOT close the path, 1 means close path (default)
+* U - value 1 means override the limitation to only draw on upper edges, all edges are drawn (for the chief embattled)
+* Q - value 1 means this is a quarterly style division, so rotate features appropriately
+* V - value 1 means this is chevron style ordinary or division, so rotate features appropriately
+
+(To be honest I can't remember exactly how the last two work but they are needed in these limited circumstances, so leave them as they are)
+
+## 3 - Related Function Calls
 
 The Shape Specification is actually quite a useful format, and over time I have written a few helpful functions that use it.
 
@@ -84,16 +107,6 @@ The Shape Specification is actually quite a useful format, and over time I have 
 `function createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
 
 These last two functions live in `ordinaries.inc` as they are mainly used on ordinaries.
-
-## 2 - Limitations and Issues
-
-Most obviously, the Shape Specification can only be used to create shapes where the lines are at angle which are multiples of 45 degrees. This is actually a limitation of the code that applies the linetype specifications *NOT* this shape specification format, which could easily be extended to handle, for example `Rnn,ddd` where nn is the angle in degrees of the vector and ddd is the distance.
-
-At the moment the only "workaround" is to not use the shape specification for ordinaries and divisions that do not use 45 degree angles, for example the pile. These are just specified directly in the code as SVG paths.
-
-Secondly, this specification does *NOT* support curves, or more generally, putting variant linetypes along an arbitrary path which includes arcs or bezier curves. So for example it cannot be used for bordures, which must follow the curved edges of the shield. The mathematics of doing this are somewhat beyond my current capabilities, 😕 .
-
-There is a crude workaround in which the program will check for the existence of a "pre-constructed" shape in `svg/ordinaries/bordures`. So if the user is using a heater shaped shield and asks for a _bordure engrailed_ then the program will look in that folder for a file called `heater-engrailed.svg' and use that. Sadly, there are about 15 current shield shapes and at least 10 commonly found edges on bordures so that is 150 variations. And if we are being strictly heraldic, bordures do *below* the chief if one is present, which is a different shield shape, impaled shields are different shapes also; and thus there are at least 450 drawings to be to cover the most common eventualities. To date I have done, err, 
 
 
 
