@@ -101,6 +101,23 @@ With this, we can now make sense of the example given above for the "Angled" edg
 
 This edge is drawn once in the center (0:), it is 100 units long (100:), it starts inside the shape 'i:', ends outside the shape 'o' and consists of 3 path movements, right 50 units, up by the size value, right a further 50 units (hence the overall length of 100 units). Finally there is a flag which shows what should happen on the opposite edge.
 
+## A more complex Example
+
+Let us look at the specification for the _wavy_ linetype:
+
+`*:{S*3}:-:-:q{S*0.75},-{S} {S*1.5},0 q{S*0.75},{S} {S*1.5},0`
+
+This is telling us that:
+
+* \*: The pattern should be repeated along the edge as many times as will fit
+* {S*3}: The length of the pattern is 3 times the specified size (180 units by default)
+* \-: It starts in the normal postion (i.e. exactly on the specified edge)
+* \-: It ends in the normal postion (i.e. exactly on the specified edge)
+* q{S*0.75... Is and SVG path element describing 2 quadratic bezier curves, all based on the specified size
+* There are no flags with this specification
+
+The pattern here is a smooth curve above the edge, followed by a symmetrical, smooth curve below the edge, giving us the final version we see in the table above.
+
 ## The "Opposite" Edge
 
 One of the additional complexities is how each edge shape should be treated on the "opposite" side. The 'O' and 'R' flags control this, examples below TODO from here...
