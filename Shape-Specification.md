@@ -8,11 +8,9 @@ To bring some order to this we combine two elements to create an ordinary or a d
 
 1) A specification of the overall shape, in terms of its edges
 
-2) A specification of how each variant edge type is drawn along an edge, and how it joins other edges
+2) A specification of how each variant edge type is drawn along an edge, and how it joins other edges (defined on [this page](https://github.com/drawshield/Drawshield-Code/wiki/Linetype-Variations-Specification) )
 
-The combination of these two elements is a SVG path specification that can then be filled and stroked as required.
-
-In addition, functions are provided to create a new shape specification offset from an existing one, which can be used to create cottices.
+A complex function combining these two elements results in an SVG path specification that can then be filled and stroked as required.
 
 ## The Shape Environment
 
@@ -50,4 +48,52 @@ A couple of obvious questions:
 
 2) Why are some of the vector directions given in lower case? Becuase they are clipped away, we never see them, hence there is no point applying a variant edge to them, e.g. if the fess is _wavy_ we only need to draw the wavy edge on top and bottom, not on the ends, so we specify those in lower case. Lower case vectors are always just drawn with straight path segments.
 
+### Height substitution
+
+There is a further improvement that we can make to the fess, which is to take into account the size of the field it is being placed on. The numers above work well on most of the shield shapes, but with flags we need to adjust the height and position of the fess so that it remains centered in the flag and adapts to the available height. This may also useful in other situations.
+
+Instead of a fixed number after the vector direction we can instead specify that we want to use some percentage of the currently available height. This is done by using the construction `{%nn}` where nn is whatever percentage we want to use. For the _fess_ example above we would modify this to:
+
+`X-100Y{%35}A1200c{%30}E1200g{%30}`
+
+All shields are assumed to be 1000 units high (to leave space at the bottom for the pointy bit), so on a shield this produces exactly the same result as the version with fixed numbers (35% of 100 is 350, 30% is 300). However, on a flag of, for example, ratio 1:2, the available height is now 500 units. The height substitution gives a Y starting point of 175 and a fess height of 150 units, which is exactly what we want.
+
+## Conclusion
+
+This may seem like quite a long-winded way to produce what, in most cases will just be simple rectangular shape, however consider that by the use of the functions below that shape specification allows us to produce:
+
+* A _fess_ with any of 40+ variant edge types
+* A _fess voided_, optionally with any of 40+ variant edge types on the outside
+* Up to 3 _cottices_ parallel to the outside of the shape, each cotticing optionally have a different variant edge type
+* To draw this shape with the correct proportions on a flag with *any* aspect ratio
+
+I would argue that this apparent complexity is a small price to pay for a very flexible and versatile result.
+
 If all you want to do is create more shapes that can be given variant edge types then you can stop reading here. If you want the gory details of how those variant edges are actually drawn then see the page on [linetype variants specification](https://github.com/drawshield/Drawshield-Code/wiki/Linetype-Variations-Specification) 
+
+# Appendices
+
+## 1 - Related Function Calls
+
+The Shape Specification is actually quite a useful format, and over time I have written a few helpful functions that use it.
+
+`function makePath2 ( $shapeSpec, $lineType, $size = 60 )` takes a shape specification as a string, the name of the linetype and optional size and returns a guaranteed valid value that can be placed directly in the "d" attribute of an SVG path element. This is main use of Shape Specifications, returning any of the 70+ major oridinaries and divisions with any of 30+ edge variations, and takes into account flag heights. The horrible, horrible code that does is all contained in `linetypes.inc`.
+
+`function makeVoid ( $spec, $lineType = 'none', $featureSize = 50, $offsetSize = 30 )` like makePath2, returns a "d" value but with the inside "cut away" to create a _voided_ version of the shape. offsetSize is basically how "thick" the remaining part of the original shape is. The inside edge of a voided shape is always straight, the outside edge will be drawn with the specified lineType.
+
+`function createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
+
+These last two functions live in `ordinaries.inc` as they are mainly used on ordinaries.
+
+## 2 - Limitations and Issues
+
+Most obviously, the Shape Specification can only be used to create shapes where the lines are at angle which are multiples of 45 degrees. This is actually a limitation of the code that applies the linetype specifications *NOT* this shape specification format, which could easily be extended to handle, for example `Rnn,ddd` where nn is the angle in degrees of the vector and ddd is the distance.
+
+At the moment the only "workaround" is to not use the shape specification for ordinaries and divisions that do not use 45 degree angles, for example the pile. These are just specified directly in the code as SVG paths.
+
+Secondly, this specification does *NOT* support curves, or more generally, putting variant linetypes along an arbitrary path which includes arcs or bezier curves. So for example it cannot be used for bordures, which must follow the curved edges of the shield. The mathematics of doing this are somewhat beyond my current capabilities, 😕 .
+
+There is a crude workaround in which the program will check for the existence of a "pre-constructed" shape in `svg/ordinaries/bordures`. So if the user is using a heater shaped shield and asks for a _bordure engrailed_ then the program will look in that folder for a file called `heater-engrailed.svg' and use that. Sadly, there are about 15 current shield shapes and at least 10 commonly found edges on bordures so that is 150 variations. And if we are being strictly heraldic, bordures do *below* the chief if one is present, which is a different shield shape, impaled shields are different shapes also; and thus there are at least 450 drawings to be to cover the most common eventualities. To date I have done, err, 
+
+
+
