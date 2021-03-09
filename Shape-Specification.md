@@ -50,4 +50,7 @@ A couple of obvious questions:
 
 2) Why are some of the vector directions given in lower case? Becuase they are clipped away, we never see them, hence there is no point applying a variant edge to them, e.g. if the fess is _wavy_ we only need to draw the wavy edge on top and bottom, not on the ends, so we specify those in lower case. Lower case vectors are always just drawn with straight path segments.
 
+So now we have our shape specification, we need to turn this into an SVG path, based on the set of vector directions we have been given and a description of the type of edge (_plain_, _wavy_, _arched_, etc).
+
+That, sadly is a story for another day... good night for now!
 
