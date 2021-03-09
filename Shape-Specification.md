@@ -58,15 +58,12 @@ So now we have our shape specification, we need to turn this into an SVG path, b
 
 Here are some examples of variant edges:
 
-![Wavy](https://drawshield.net/catalog/edges/common//wavy.png)
-
-![Angled](https://drawshield.net/catalog/edges/common//angled.png)
-
-![Arched](https://drawshield.net/catalog/edges/common//arched.png)
-
-![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
-
-![Escartelly](https://drawshield.net/catalog/edges/common//escartelly.png)
+Linetype Name | Example
+Wavy|![Wavy](https://drawshield.net/catalog/edges/common//wavy.png)
+Angled|![Angled](https://drawshield.net/catalog/edges/common//angled.png)
+Arched|![Arched](https://drawshield.net/catalog/edges/common//arched.png)
+Nowy|![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
+Escartelly|![Escartelly](https://drawshield.net/catalog/edges/common//escartelly.png)
 
 The shape specification above gives us an overall shape, but we now need to draw that shape with the variant edge type, with the end result being an SVG path. For this, we provide a linetype specification. Before I explain this, let us first note that there are different categories of linetype:
 
@@ -96,7 +93,7 @@ This is a single character with the following meanings:
 
 * 0 - the path section is placed once, at the centre of the edge
 * 1 - the path section will occupy the whole of the edge
-* * - the path section should be repeated as many time as will fit on the edge
+* \* - the path section should be repeated as many time as will fit on the edge
 
 ### Length of path section (required)
 
@@ -106,7 +103,7 @@ This is an integer value giving the end-to-end length of the path section
 
 This is a single character with the following meanings:
 
-* - - the line starts at the normal position
+* \- - the line starts at the normal position
 * i - the line starts inside the normal position
 * o - the line starts outside the normal position
 
@@ -154,9 +151,28 @@ This edge is drawn once in the center (0:), it is 100 units long (100:), it star
 
 ## The "Opposite" Edge
 
-![Indented](https://drawshield.net/catalog/edges/common//indented.png)
+One of the additional complexities is how each edge shape should be treated on the "opposite" side. The 'O' and 'R' flags control this
 
-![Engrailed](https://drawshield.net/catalog/edges/common//engrailed.png)
+Angled|Nowy
+Angled|![Angled](https://drawshield.net/catalog/edges/common//angled.png)|![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
 
-To be continued...
+Dancetty | Engrailed
+![Dancetty](https://drawshield.net/catalog/edges/common//dancetty.png)|![Engrailed](https://drawshield.net/catalog/edges/common//engrailed.png)
+
+## Related Function Calls
+
+The Shape Specification is actually quite a useful format, and over time I have written a few helpful functions that use it.
+
+`function makePath2 ( $shapeSpec, $lineType, $size = 60 )` takes a shape specification as a string, the name of the linetype and optional size and returns a guaranteed valid value that can be placed directly in the "d" attribute of an SVG path element. This is main use of Shape Specifications, returning any of the 70+ major oridinaries and divisions with any of 30+ edge variations, and takes into account flag heights. The horrible, horrible code that does is all contained in `linetypes.inc`.
+
+`function makeVoid ( $spec, $lineType = 'none', $featureSize = 50, $offsetSize = 30 )` like makePath2, returns a "d" value but with the inside "cut away" to create a _voided_ version of the shape. offsetSize is basically how "thick" the remaining part of the original shape is.
+
+`function createCotise($spec, $num, $lineType)` Given a shape spec create either a first, second or third _cottice_, i.e. an "outer" shape like a voided, enlarged version of the shape specification, drawn with any variant edge type (which can different to that of the main shape, and to any other cottice). In the interest of confusion, this function actually returns a complete path element.
+
+These last two functions live in `ordinaries.inc` as they are mainly used on ordinaries.
+
+
+## Excuses and Apologies
+
+There are probably better ways of doing all of this. It is something that started out fairly simply 10 years ago and has had extra complexity bolted on to it as I found out more about heraldry and the quirks and tricks needed to replicate heraldic practice. Sorry about that.
 
