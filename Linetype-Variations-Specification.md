@@ -105,7 +105,7 @@ One of the additional complexities is how each edge shape should be treated on t
 
 Angled | Nowy
 ------ | ----
-Angled | ![Angled](https://drawshield.net/catalog/edges/common//angled.png) | ![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
+![Angled](https://drawshield.net/catalog/edges/common//angled.png) | ![Nowy](https://drawshield.net/catalog/edges/common//nowy.png)
 
 Dancetty | Engrailed
 -------  | -------
