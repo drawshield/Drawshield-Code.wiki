@@ -52,5 +52,23 @@ A couple of obvious questions:
 
 So now we have our shape specification, we need to turn this into an SVG path, based on the set of vector directions we have been given and a description of the type of edge (_plain_, _wavy_, _arched_, etc).
 
-That, sadly is a story for another day... good night for now!
+## The Edge Variant Specification
+
+(In the discussion below, and the associated code I tend use the terms "edge" and "linetype" interchangeably, they both mean the same thing)
+
+The shape specification above gives us an overall shape, but we now need to draw that shape with the variant edge type, with the end result being an SVG path. For this, we provide a linetype specification. Before I explain this, let us first note that there are different categories of linetype:
+
+* lines where there is a repeated pattern - e.g. _wavy_, _indented_ (and most others)
+* lines in which there is some sort of central "feature", e.g. _angled_, _nowy_
+* lines which have a single "feature" extending the whole length, e.g. _arched_, _double arched_
+
+Secondly, let use also note that any edge can end at one of three points
+
+* Exactly at the end point specified, e.g. _arched_, _escartelly
+* Somewhere "outside" the end point specified, e.g. _angled_, _bevilled_
+* Somewhere "inside" the end point specified, e.g. _angled opposite, _bevilled opposite_
+
+This matters because of the "joins" to the next segment, especially if this join is visible on the shield itself. In particular think about the complications of this at the top and bottom joins on a _chevron_ - we cannot naively just join the end of the previous edge to the specified end point and start again, we need to take account both of where the current line ends and where the next line should start. 
+
+To be continued...
 
