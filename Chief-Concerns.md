@@ -4,15 +4,19 @@ The presence of a chief reduces the available size of the field. This document s
 
 ## Summary
 
-The functions that draw charges, ordinaries and divisions all need to know whether a chief is present (on their "parent" shield), however there is no single "fix" that can be applied to each category due to the presence of chief, the actual change is specific to the object being drawn.
+The functions that draw charges, ordinaries, divisions (and 1 treatment) all need to know whether a chief is present, however there is no single "fix" that can be applied to each category due to the presence of chief, the actual change is specific to the object being drawn.
 
 ## How high is the Chief?
 
-At present the chief is *always* 300 units high. Should this change depending on the shape of the shield (or the aspect ratio of the flag). If this the case then all of the changes described below probably need to be made relative to whatever the height of the chief ends up being.
+At present the chief is *always* 300 units high. Should this change depending on the shape of the shield (or the aspect ratio of the flag)? If this the case then all of the changes described below probably need to be made relative to whatever the height of the chief ends up being.
+
+## Which Chief?
+
+We need to ensure that the code that checks for the presence of the chief *only* applies to the "parent" shield of the object. In particular, when placing charges on an escutcheon we only make adjustments if there is a chief _on the escutcheon_ itself, however the overall escutcheon must take account of any chief on the "parent" shield.
 
 ## Charges
 
-This is fairly straight-forward, the space available for charges to be positioned is reduced by the presence of a chief. The arrangements are not affected but the position of charges effectively moves down, typically just by 200 units (the height of the chief).
+This is fairly straight-forward, the space available for charges to be positioned is reduced by the presence of a chief. The arrangements are not affected but the position of charges effectively moves down, typically just by 300 units (or the height of the chief, see above).
 
 However, note that "in nth quarter" also needs to be reduced proportionally, the space available for each quarter needs to take account of the reduced space on the field.
 
@@ -24,7 +28,7 @@ Most (but not all) ordinaries are affected by the presence of a chief. I will li
 
 ### Major ordinaries
 
-Bends all types), pall, label(?), quarter, saltire - move down 300 units
+Bends all types), pall, label(?), quarter, saltire - move down the height of the chief
 
 Fess (all types) - move down 100? units and narrowed? [Not currently supported]
 
@@ -46,11 +50,15 @@ enty, base, graft, point in point, trimount, ford - no change
 
 flaunches, gore,  gusset - move down, make smaller?
 
-Gyron, point dex/sin, Fret - move down 300 units
+Gyron, point dex/sin, Fret - move down the height of the chief
 
 Gorge - move down 100? units
 
 Lozenge throughout - redraw to fit
+
+## Charge Positions related to Ordinaries
+
+For all of the above, charges which are positioned "on an ordinary" or which are "between an ordinary" need to take account of these revised positions. At the moment, charge positioning like this is done with absolute units that happen to place the charges in the right place. (i.e. we don't draw a bend with 3 roundels on it, we draw a bend, then we draw 3 roundels positioned such that they overlay the bend in the "right" place.
 
 ## Divisions
 
@@ -71,6 +79,18 @@ Multi-colour divisions - as per corresponding single ordinary
 Pily divisions - redraw to fit available shapes (really should take account of shield shape too, like bordure)
 
 Other Pattern Divisions - probably OK as they are
+
+## Charge Positions Relative to Divisions
+
+At present, there are a small number of charge placements that are adjusted based on the underlying division. These are:
+
+- 2 charges with per bend or per bend sinister
+
+- 4 charges with quarterly
+
+- _n_ charges with gyronny of _n_
+
+If the division position changes we need to change the position of these charges
 
 ## Furs (on the field)
 
