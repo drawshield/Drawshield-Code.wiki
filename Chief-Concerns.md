@@ -1,6 +1,6 @@
 # Issues Arising form the Presence of a Chief
 
-The presence of a chief reduces the available size of the field. This document seeks to list all the consequences that arise from that.
+The presence of a chief reduces the available size of the field. This document seeks to list all the consequences that arise from that. Square brackets are used to show the current state of support.
 
 ## Summary
 
@@ -40,15 +40,17 @@ Bordure, Orle, Tressure & variants - should fit around the reduced field  UNLESS
 
 Chevron, saltire (all types of both) - move down by ???  units
 
-Plain cross - move down, make narrower?
+Plain cross - move down [supported], make narrower? [not supported]
 
-Quarter, canton - move down height of chief
+Quarter, canton - move down height of chief [supported]
 
 ### Minor Ordinaries
 
+[None of these changes are currently supported]
+
 enty, base, graft, point in point, trimount, ford - no change
 
-flaunches, gore,  gusset - move down, make smaller?
+flaunches, gore,  gusset - move down, make smaller? 
 
 Gyron, point dex/sin, Fret - move down the height of the chief
 
@@ -58,25 +60,25 @@ Lozenge throughout - redraw to fit
 
 ## Charge Positions related to Ordinaries
 
-For all of the above, charges which are positioned "on an ordinary" or which are "between an ordinary" need to take account of these revised positions. At the moment, charge positioning like this is done with absolute units that happen to place the charges in the right place. (i.e. we don't draw a bend with 3 roundels on it, we draw a bend, then we draw 3 roundels positioned such that they overlay the bend in the "right" place.
+For all of the above, charges which are positioned "on an ordinary" or which are "between an ordinary" need to take account of these revised positions. At the moment, charge positioning like this is done with absolute units that happen to place the charges in the right place. (i.e. we don't draw a bend with 3 roundels on it, we draw a bend, then we draw 3 roundels positioned such that they overlay the bend in the "right" place. [currently partially supported, some ordinaries only]
 
 ## Divisions
 
-Where a division has a corresponding ordinary the adjustment for the presence of the chief is usually the same as that of the ordinary.
+Where a division has a corresponding ordinary the adjustment for the presence of the chief is usually the same as that of the ordinary.[partially supported]
 
 ### Other divisions
 
-Chape, chape ploye - move down height of chief
+Chape, chape ploye - move down height of chief [not supported]
 
-Quarterly - should split the remaining vertical distance...?
+Quarterly - should split the remaining vertical distance...? [crude support]
 
-Gyronny - move down ??? units
+Gyronny - move down ??? units [crude support]
 
-Multiple Bars - recalculate to fit into the available space
+Multiple Bars - recalculate to fit into the available space [mostly supported]
 
-Multi-colour divisions - as per corresponding single ordinary
+Multi-colour divisions - as per corresponding single ordinary [mostly NOT supported]
 
-Pily divisions - redraw to fit available shapes (really should take account of shield shape too, like bordure)
+Pily divisions - redraw to fit available shapes (really should take account of shield shape too, like bordure) [not supported]
 
 Other Pattern Divisions - probably OK as they are
 
@@ -90,7 +92,7 @@ At present, there are a small number of charge placements that are adjusted base
 
 - _n_ charges with gyronny of _n_
 
-If the division position changes we need to change the position of these charges
+If the division position changes we need to change the position of these charges [currently supported]
 
 ## Furs (on the field)
 
@@ -98,19 +100,13 @@ No changes required
 
 ## Treatments (on the field)
 
-Checky of 9 - needs to be re-drawn to fit
+Checky of 9 - needs to be re-drawn to fit [not supported]
 
 All others - no change required
 
 ## Achievements
 
 No changes required
-
-
-
-
-
-
 
 
 ## Marshalling
