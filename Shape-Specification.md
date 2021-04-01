@@ -12,6 +12,8 @@ To bring some order to this we combine two elements to create an ordinary or a d
 
 A complex function combining these two elements results in an SVG path specification that can then be filled and stroked as required.
 
+**Note:** There is now a [[more flexible system to define shapes|New Shapes System]].
+
 ## The Shape Environment
 
 Becuase ordinaries and divisions usually<sup>(1)</sup> occupy the same position on the field of the shield we define a notional region on which they are drawn, which is 1000 units wide by 1200 units tall. The shape may extend beyond the boundaries of thie region but the final shape will be clipped to the field of the shield.
