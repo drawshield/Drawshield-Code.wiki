@@ -47,6 +47,7 @@ This argument determines the output format of the drawn shield, allowable values
 * svg - SVG vector graphic format, XML data rendered as an image by your browser (default)
 * jpg - JPEG image
 * png - PNG image with a transparent background
+* json - This format combines several types of data in a JSON wrapper, see the section below
 
 (Note that if the argument "asfile" is present then this argument is *ignored* - the argument "saveformat" is used instead)
 
@@ -130,7 +131,25 @@ This is of limited interest, but for completeness, the following values are avai
 
 * links - as above, but with links to dictionary pages for recognised terms.
 
+## The 'json' Output Format
 
+This format combines several items of useful data wrapped in a JSON object. Top level object properties are as follows:
+
+### image (string)
+
+This is the shield image, in PNG format at the requested size, but encoded as Base64 text. It is the identical image that you would have recieved had the output format been set to 'png'.
+
+### tree (string)
+
+This is the result of the parsing stage and contains a representation of the blazon in XML, conforming to the blazonML schema
+
+### options (object)
+
+This is the set of global options that were used to create the shield. These will either have been set elsewhere in the API call or take the default value. They are as described above, although note that some of the names change (hopefully in obvious ways), for example the API argument 'ar' becomes 'aspectRatio' in the set of options.
+
+### messages (array of objects)
+
+(TODO)
 
 
 
