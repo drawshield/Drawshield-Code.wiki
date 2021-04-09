@@ -195,6 +195,44 @@ The "height" and "width" attributes obviously show how big the crown should be, 
 
 If the blazon includes a crown for that charge (e.g. _a lion gules ducally crowned or_) DrawShield will place a ducal crown such that it occupies the space occupied by the invisible rectangle and will apply the same transform.
 
+## Holding objects
+
+Some charges can hold other charges, you can add metadata in the form of SVG elements to tag such interactions.
+
+### Holder
+
+A charge that can hold things need to be tagged using ellipses or circles, that mark where and how large the held item should be. 
+This should be marked (for a hand) in the area between the index and the thumb.
+It can be rotated or have other transforms that will be applied to the held charge. 
+
+The `id` must be one of the holding values, which include:
+
+* `in-hand-right`
+* `in-hand-left`
+* `in-foot-right`
+* `in-foot-left`
+* `in-mouth`
+* `in-flag-point` (this is only for objects that can be used as flagpoles)
+
+The radius of the circle (`rx` for ellipses) determines the size of the held objects (matched based on the held charge tag described below).
+Generally, the circle needs to match how wide the grip of an arming sword should be when held by the charge.
+
+The held charge will replace the tag in the SVG, so layering is preserved, this means you can have the held object appear between layers of the holder charge, not strictly behind or in front of it.
+
+These tags must be made invisible in the SVG because the code handles them in a special way only if there's a charge present in their location.
+
+
+### Held Object
+
+Charges can be held even without special tags, it will be held from the middle and have a grip radius of 1/12th of the width.
+
+If a charge has a handle or a specific part it should be grabbed by, it needs to be tagged, again with a circle or ellipse (with `id`=`hold-point`).
+The held charge will be transformed so the center and radius of its tag matches the tag in the holder.
+
+Note that some charges have a `viewBox` that might throw positioning off, if that's the case you should clear it and translate the SVG elements back into place.
+
+The code will remove this tag from the charge SVG so you don't need to hide it.
+
 ## Conclusion
 
 I realise that this all seems very complicated, but take each step only when you need to! Simple charges can be drawn in a simple fashion - things only get complicated with charges that have multiple postures and features and I have tried to explain all this above.
