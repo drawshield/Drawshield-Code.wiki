@@ -217,7 +217,7 @@ The `id` must be one of the holding values, which include:
 The radius of the circle (`rx` for ellipses) determines the size of the held objects (matched based on the held charge tag described below).
 Generally, the circle needs to match how wide the grip of an arming sword should be when held by the charge.
 
-The held charge will replace the tag in the SVG, so layering is preserved, this means you can have the held object appear between layers of the holder charge, not strictly behind or in front of it.
+The held charge will replace the tag in the SVG, so layering is preserved, this means you can have the held object appear between layers of the holder charge, not strictly behind or in front of it. However if you place a tag withing a SVG group, you must ensure the group itself doesn't have transformations applied as this might throw the renderer off.
 
 These tags must be made invisible in the SVG because the code handles them in a special way only if there's a charge present in their location.
 
