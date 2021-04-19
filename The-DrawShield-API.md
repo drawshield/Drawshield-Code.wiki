@@ -182,7 +182,12 @@ Each message object may contain the following properties:
 * content - (string) the message text
 * context - (string - optional) if this is an error message related to the blazon this is that part of the input blazon text in which the error occcured
 
+## Example Code
 
+You can see examples of simple applications that use this API in the GitHub Gists here:
+
+* [python code to embed heraldry in a Jupyter Notebook  ](https://gist.github.com/karlwilcox/d14ccdb9149cb7ce429b337b2478ffbd)
+* [A discord chat bot, including commands to draw shields](https://gist.github.com/karlwilcox/f7c08f30b83000cc49f41358c47810f6)
 
 
 
