@@ -137,11 +137,11 @@ This format combines several items of useful data wrapped in a JSON object. Top 
 
 ### image (string)
 
-This is the shield image, in PNG format at the requested size, but encoded as Base64 text. It is the identical image that you would have recieved had the output format been set to 'png'.
+This is the shield image, in PNG format at the requested size, but encoded as Base64 text. It is the identical image that you would have received had the output format been set to 'png'.
 
 ### tree (string)
 
-This is the result of the parsing stage and contains a representation of the blazon in XML, conforming to the blazonML schema
+This is the result of the parsing stage and contains a representation of the blazon in XML, conforming to the blazonML schema. This is the "pure" prase tree before any rendering has been attempted.
 
 ### mintree (string)
 
@@ -167,6 +167,7 @@ This is a simplified, pretty-printed version of the parse tree which is sometime
   /shield
 </pre>
 
+Not that is extracted after any cross-references have been resolved and so may contain additional rendering hints. For example the "chg_data" modifier is the key to a cached version of the information needed to draw mullets (for use when drawing multiple charges).
 
 ### options (object)
 
