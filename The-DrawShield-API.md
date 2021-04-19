@@ -143,13 +143,45 @@ This is the shield image, in PNG format at the requested size, but encoded as Ba
 
 This is the result of the parsing stage and contains a representation of the blazon in XML, conforming to the blazonML schema
 
+### mintree (string)
+
+This is a simplified, pretty-printed version of the parse tree which is sometimes easier to read. For example the input "azure a mullet or" will produce the mintree value of:
+
+<pre>
+  shield ID=N1-9
+    simple ID=N1-3
+      field ID=N1-2
+        tincture ID=N1-0 index=1 origin=given
+          colour ID=N1-1 keyterm=azure tokens=azure linenumber=1/
+        /tincture
+      /field
+      objects ID=N1-4
+        charge ID=N1-6 number=1 tokens=a mullet linenumber=1 keyterm=mullet/mullet
+          tincture ID=N1-7 index=1 origin=given
+            colour ID=N1-8 keyterm=or tokens=or linenumber=1/
+          /tincture
+          modifier type=chargemod keyterm=chg_data ID=S1-2 value=chg1/
+        /charge
+      /objects
+    /simple
+  /shield
+</pre>
+
+
 ### options (object)
 
 This is the set of global options that were used to create the shield. These will either have been set elsewhere in the API call or take the default value. They are as described above, although note that some of the names change (hopefully in obvious ways), for example the API argument 'ar' becomes 'aspectRatio' in the set of options.
 
 ### messages (array of objects)
 
-(TODO)
+Each message object may contain the following properties:
+
+* ID - (string - optional) if the message can be related to a specific part of the phrase tree this property gives value of the ID attribute of the relevant node
+* category - (string)  type of message, one of blazon / warning / internal / licence, all hopefully self-explanatory
+* content - (string) the message text
+* context - (string - optional) if this is an error message related to the blazon this is that part of the input blazon text in which the error occcured
+
+
 
 
 
