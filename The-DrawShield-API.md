@@ -95,6 +95,16 @@ This option sets the choice of colours to be used in displaying the shield. (The
 
 You can define your own colour palette, following the instructions on [this page.](https://github.com/karlwilcox/Drawshield-Code/wiki/Colour-Palettes).
 
+### Additional Colour Names
+
+The palette above refers to the colour values for the standard heraldic named colours. In addition to these it is also possible use sets of other colours, that are NOT heraldic but are useful in specific situations like flags, pauldrons and tartans. These additional colour sets can be enabled by the following options:
+
+* webcols=1 - allow any of the named web colours to be used
+* whcols=1 - allow any of the named Warhammer 40,000 colours from the Citadel Minatures paint range to be used
+* tartancols=1 - allow any of the standard Tartan colour names to be used
+
+For more details on these colours see [the Colour Reference section in the visual catalog](https://drawshield.net/catalog/colours/index.html)
+
 ### effect
 
 DrawShield supports some simple effects to give your shield the appearance of being constructed in a particular material. These effects are achieved by applying an SVG filter, most of which are based on those built in to Inkscape whose authors I would like to thank. All the filters except plain (which actually means "no filter") affect the colour values set by the palette. To get just the pure colours from your chosen palette select the "plain" value for effect. The available values are:
