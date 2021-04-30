@@ -99,9 +99,9 @@ You can define your own colour palette, following the instructions on [this page
 
 The palette above refers to the colour values for the standard heraldic named colours. In addition to these it is also possible use sets of other colours, that are NOT heraldic but are useful in specific situations like flags, pauldrons and tartans. These additional colour sets can be enabled by the following options:
 
-* webcols=1 - allow any of the named web colours to be used
-* whcols=1 - allow any of the named Warhammer 40,000 colours from the Citadel Minatures paint range to be used
-* tartancols=1 - allow any of the standard Tartan colour names to be used
+* webcols=yes - allow any of the named web colours to be used
+* whcols=yes - allow any of the named Warhammer 40,000 colours from the Citadel Minatures paint range to be used
+* tartancols=yes - allow any of the standard Tartan colour names to be used
 
 For more details on these colours see [the Colour Reference section in the visual catalog](https://drawshield.net/catalog/colours/index.html)
 
