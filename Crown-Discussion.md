@@ -12,6 +12,8 @@ The heraldry literature seems to consider “**crown**” and "**coronet**" to m
 
 The red fabric part that appears in some crowns seems to be known as the "**cap**", so we can, if we want to, use that term to indicate either the presence or colour (or both) of the fabric part.
 
+It also appears (but I have no proof) that many crowns are _never_ capped, such as the Naval Crown.
+
 The jewels around some crowns probably map best onto the existing charge feature "**gemmmed**".
 
 I don't know if there is an accepted word for the ermine band around the bottom of the crown.
@@ -24,7 +26,47 @@ There is a nice set of crown images on wikimedia, which I propose to consider de
 
 ![british-crowns](https://user-images.githubusercontent.com/3171760/126541303-edbb4b1c-7411-45e7-9f36-38793612079d.png)
 
-However, in his discussion of crowns, Parker shows crowns sometimes with the cap, sometimes with out them, and gives no indication when or why this happens.
+However, in his discussion of crowns, Parker shows crowns sometimes with the cap, sometimes with out them, and provides a rather confusing discussion about when and if to show the cap. I also note that he tends to use "coronet" to refer to a crown without a cap, but even this is a bit inconsistent. The relevant extract is shown here:
+
+![parker](https://user-images.githubusercontent.com/3171760/126542498-6fd756b1-990d-4be2-89dd-a8998d377762.png)
+
+## Other Considerations
+
+Animals (and possibly other charges) may also be "crowned", this is supported by DrawShield provided the appropriate location is marked by an invisible rectangle in the source SVG with the id attribute "crowned". Parker helpfully tells us that the default should be a ducal coronet (specifically without the cap) and this is what DrawShield implements, although you can use most of the other crown types as well. Some crowns need to be slightly modified when worn by animals, as sometimes the underside is visible, which should NOT be the case when the crown is worn.
+
+## Questions
+
+So, given all of the above, I have the following questions regarding British Crowns:
+
+1) How should we indicate that a crown should include a cap? Options include:
+
+* Using the word "Crown" to mean with a cap, and "coronet" to mean without a cap
+* Not showing a cap unless it is specifically mentioned as a feature, e.g. _a ducal crown capped_
+
+1a) Caps always appear to be red, should we allow caps to take a different colour? e.g. _a ducal crown capped azure_
+
+1b) And what is the definitive list of crowns that can be capped (see appendix)
+
+2) The Wikimedia page has lots of crowns with subtle variations for different princes and such like. Should these be supported by DrawShield?
+
+3) The Wikimedia page also shows a "Gentleman's crown", which currently is supported but **only** on a helmet when it is part of the achievement. Should we be able to use it anywhere a crown can be used?
+
+### Appendix - List of Current Crowns
+
+|Name    |Image    | Cap?   |As Worn?|
+|--------|---------|--------|--------|
+|Antique |Good     |Never   |Different     |
+|Astral  |Good     |Never   |Same    |
+|Baron   |Wrong(1) |Optional|Different|
+|Grass|Good|Never|Same|
+|Mullets|Good|Never|Same|
+|Myrtle|Good|Never|Same|
+|Oak Leaf|Good|Never|Same|
+|Ducal|Good|Optional|Different|
+||Duke|Awful|Always?|Different|
+
+
+
 
 
 
