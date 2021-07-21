@@ -63,10 +63,28 @@ So, given all of the above, I have the following questions regarding British Cro
 |Myrtle|Good|Never|Same|
 |Oak Leaf|Good|Never|Same|
 |Ducal|Good|Optional|Different|
-||Duke|Awful|Always?|Different|
+|Duke|Awful|Always?|Different|
+|Earl|Awful|optional?|Different|
+|Eastern|Good|Never|Same|
+|King of Arms|Bit naff|Always?|Different|
+|Marquis|Wrong? (2)|Optional?|Different|
+|Mural|Okay|Never|Different|
+|Mural City (3)|Good|Never|Not supported|
+|Mural Fancy|Good|Never|Not supported|
+|Mural Provincial (3)|Good|Never|Not supported|
+|Mural Town (3)|Good|Never|Not supported|
+|Mural Village (3)|Good|Never|Not supported|
+|Naval|Good|Never|Same|
+|Open|Good|Never|Different|
+|Palisado|Good|Never|Different|
+|Royal|Good|Always|Different|
+|Saxon|Good|Never|Same|
+|Vallary|Good|Never|Different|
+|Viscount|Good|Optional|Different|
 
 
+(1) Too many knobs
 
+(2) Doesn't match wikimedia design
 
-
-
+(3) Spanish, but included here for completeness
