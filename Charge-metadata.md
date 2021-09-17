@@ -2,7 +2,7 @@
 
 In principle, using a charge is fairly simple - calculate the size and position, scale and transform to suit, set an appropriate fill. There are however some complications, most of which are encoded in various ways within the source SVG file of the charge. These are described in detail in the section on [creating charges](Creating-Charges.html).
 
-In addition, there is further information associated with some charges - I may, in future, place this information encoded in some fashion in the metadata of the souce SVG file (like the "creator" information) but the details of implementing this need a bit further thought.
+In addition, there is further information associated with some charges - I may, in future, place this information encoded in some fashion in the metadata of the souce SVG file (like the "creator" information) but the details of implementing this need a bit more thought. (Another option is a file of metadata per charge category, which is probably a good compromise)
 
 Until that is done, this additional information is maintained in two separate code files, covering "proper" colours and "everything else".
 
@@ -12,7 +12,7 @@ TO BE DONE
 
 ## Everything Else
 
-All the other additional information is maintained in the source file svg/extrainfo.inc. The information may be associated with either a complete group of charges (e.g. all crowns), or with a specific charge (e.g. cross/long). The group name is not required, (e.g. flail), just be careful if there are multiple groups containing the same charge name - the results may or may not be what you intend.
+All the other additional information is maintained in the source file svg/metadata.inc. The information may be associated with either a complete group of charges (e.g. all crowns), or with a specific charge (e.g. cross/long). The group name is not required, (e.g. flail), just be careful if there are multiple groups containing the same charge name - the results may or may not be what you intend.
 
 Groups and charges are contained in separate associative arrays, the key is the group or charge name, and the value is another associative (sub-)array. The possible keys and values of this sub-array are as follows:
 
@@ -45,4 +45,12 @@ For the coordinates, 0,0 places the centre of the superposed charges at the top 
 For the scale 100 will completely obscure the underlying charge, anything less will leave at least the outer parts of the underlying charge visible.
 
 This item of metadata can be used to place superposed charges in a particular size and a particular location on specific underlying charges.
+
+### hflex / vflex
+
+These are multipliers which tell how much the charge is able to stretch to fill the available space. The default value is "1", which means that the charge cannot stretch at all. A value of 1.5 indicates that it can be stretched to 150% of normal size, a value of 2 200% and so on.
+
+### fixStroke
+
+Can't recall...
 
