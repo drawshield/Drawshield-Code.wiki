@@ -52,5 +52,6 @@ These are multipliers which tell how much the charge is able to stretch to fill 
 
 ### fixStroke
 
-Can't recall...
+The program tries to choose a stroke colour that is a good contrast to the body colour that is used for the charge - this doesn't always work and if the fixStroke item exists then a fixed colour will be used instead. The value of this colour will be whatever is set to charge-stroke in the current palette (by default, #696969 - see svg/schemes/drawshield.txt)
+
 
