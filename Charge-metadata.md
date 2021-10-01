@@ -12,7 +12,8 @@ This can be done in two ways, the first of which is now preferred
 
 The required metadata is embedded in the SVG source file. We use the existing metadata capability of the SVG specification and put the information into the <dc:description> element. This field is convenient as it can easily be populated using the 'Metadata' tab in the 'Document Properties' of Inkscape. It is free format text, of any size - an extract from the text of an SVG file is shown below:
 
-`  <metadata
+```
+  <metadata
      id="metadata3448">
     <rdf:RDF>
       <cc:Work
@@ -24,13 +25,15 @@ The required metadata is embedded in the SVG source file. We use the existing me
         <dc:description>hflex = 1.2, vflex= 1.4 "fixStroke"=true ;</dc:description>
       </cc:Work>
     </rdf:RDF>
-  </metadata>`
+  </metadata>
+```
 
 Metadata within the description element consists of property/value pairs which are described further below. Note that as seen in the example, the precise layout of the metadata is pretty forgiving; just make sure that you have property / value pairs of strings separated by an equals sign.
 
 There is an alternative format which will be needed when we fully implement proper colours as embedded data and this is to further encode the metadata as JSON data. If DrawShield finds the first character of the description field is an opening curly brace '{' it will treat the metadata as JSON, otherwise it will treat it as text. An example of JSON formatted data is shown below:
 
-`  <metadata
+```
+  <metadata
      id="metadata3448">
     <rdf:RDF>
       <cc:Work
@@ -42,21 +45,14 @@ There is an alternative format which will be needed when we fully implement prop
         <dc:description>hflex = 1.2, fixStroke=true ;</dc:description>
       </cc:Work>
     </rdf:RDF>
-  </metadata>`
+  </metadata>
+```
 
 ### The Metadata Array
 
 The other method for specifying metadata is in the various arrays in the file 'svg/metadata.inc' where an associative array has keys which are charge names (or charge groups) and the value is a further array containing the metadata. This has some nice features such as the ability to apply a set of metadata to an entire group fo charges but further use of this file is deprecated in favour of embedding the data directly into the SVG as described above.
 
-## Proper Colours
-
-TO BE DONE
-
-## Everything Else
-
-All the other additional information is maintained in the source file svg/metadata.inc. The information may be associated with either a complete group of charges (e.g. all crowns), or with a specific charge (e.g. cross/long). The group name is not required, (e.g. flail), just be careful if there are multiple groups containing the same charge name - the results may or may not be what you intend.
-
-Groups and charges are contained in separate associative arrays, the key is the group or charge name, and the value is another associative (sub-)array. The possible keys and values of this sub-array are as follows:
+# Metadat Properties and Values
 
 ### demi
 
