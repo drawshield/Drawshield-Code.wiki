@@ -46,8 +46,8 @@ There is an alternative format which will be needed when we fully implement prop
             <dc:title>https://commons.wikimedia.org/wiki/User:Adalric67</dc:title>
           </cc:Agent>
         </dc:creator>
-        <dc:description>{&quot;situation&quot;:&quot;palewise&quot;, &quot;hflex&quot;:1.2, &quot;vflex&quot;:1.2, 
-        &quot;proper&quot;:{&quot;body&quot;:&quot;#050505&quot;,&quot;beaked&quot;:&quot;#EFD807&quot;}}</dc:description>
+        <dc:description>{"situation":"palewise", "hflex":1.2, "vflex":1.2, 
+       "proper":{"body":"#050505","beaked":"#EFD807"}}</dc:description>
       </cc:Work>
     </rdf:RDF>
   </metadata>
