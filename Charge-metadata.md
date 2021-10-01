@@ -32,6 +32,7 @@ Metadata within the description element consists of property/value pairs which a
 
 There is an alternative format which will be needed when we fully implement proper colours as embedded data and this is to further encode the metadata as JSON data. If DrawShield finds the first character of the description field is an opening curly brace '{' it will treat the metadata as JSON, otherwise it will treat it as text. An example of JSON formatted data is shown below:
 
+```
   <metadata
      id="metadata29">
     <rdf:RDF>
