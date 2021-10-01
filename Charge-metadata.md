@@ -58,7 +58,7 @@ There is an alternative format which will be needed when we fully implement prop
 
 The other method for specifying metadata is in the various arrays in the file 'svg/metadata.inc' where an associative array has keys which are charge names (or charge groups) and the value is a further array containing the metadata. This has some nice features such as the ability to apply a set of metadata to an entire group fo charges but further use of this file is deprecated in favour of embedding the data directly into the SVG as described above.
 
-# Metadat Properties and Values
+# Metadata Properties and Values
 
 ### demi
 
@@ -78,7 +78,7 @@ Determining what the actual situation for any given charge is hard to automate s
 
 ### fimbriate
 
-This may take the values true or false and indicates whether the charge can be fimbriated. If not present 'false' is assumed.
+This may take the values true or false and indicates whether the charge can be fimbriated. If not present 'false' is assumed. (This may have been superceded by Mattias's filter based fimbriation code so it may be removed in the future).
 
 ### superposition
 
@@ -102,8 +102,6 @@ These are multipliers which tell how much the charge is able to stretch to fill 
 
 The program tries to choose a stroke colour that is a good contrast to the body colour that is used for the charge - this doesn't always work and if the fixStroke item exists then a fixed colour will be used instead. The value of this colour will be whatever is set to charge-stroke in the current palette (by default, #696969 - see svg/schemes/drawshield.txt)
 
-### fimbriate
 
-This has values of true or false and I can't at the moment remember why. It may have been superseded by Mattbas's filter based fimbriation anyway...
 
 
