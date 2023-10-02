@@ -131,15 +131,9 @@ This option selects the file format for the "asfile" option, it takes the same v
 
 This option used to turn off the text shown to the bottom left of the shield when saving as a file. This happens automatically now so the option is no longer required.
 
-### stage (For debugging use only)
+### stage (Deprecated)
 
-This is of limited interest, but for completeness, the following values are available:
-
-* parser - return the XML parse tree only
-
-* references - return the XML parse tree with herald's knowledge applied and references resolved
-
-* links - as above, but with links to dictionary pages for recognised terms.
+This used to provide debugging information but there is now more complete data available in the json format.
 
 ## The 'json' Output Format
 
